@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>武汉夜校 · 下班后的第二课堂</title>
+<style>
+/* ===== 全局变量 & Reset ===== */
+:root {
+  --primary: #FF5C2B;
+  --primary-dark: #E04010;
+  --primary-light: #FF7A52;
+  --secondary: #0D0E1A;
+  --accent: #FFD166;
+  --accent2: #06D6A0;
+  --bg: #F5F4F0;
+  --bg2: #EEECEA;
+  --card-bg: #FFFFFF;
+  --text: #0D0E1A;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+  --border: #E5E7EB;
+  --border-light: #F3F4F6;
+  --success: #06D6A0;
+  --warning: #FFD166;
+  --tag-skill: #EEF2FF;
+  --tag-skill-text: #4F46E5;
+  --tag-sport: #ECFDF5;
+  --tag-sport-text: #059669;
+  --tag-art: #FFF7ED;
+  --tag-art-text: #EA580C;
+  --tag-social: #FDF2F8;
+  --tag-social-text: #9333EA;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+  --shadow-hover: 0 12px 48px rgba(0,0,0,0.12);
+  --shadow-card: 0 1px 4px rgba(0,0,0,0.06), 0 4px 20px rgba(0,0,0,0.05);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --transition: all .22s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;outline:none;}
+img{display:block;}
+input,textarea,select{font-family:inherit;outline:none;}
+
+/* ===== 顶部导航 ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid rgba(229,231,235,0.6);
+  height:64px;
+  display:flex;align-items:center;
+  padding:0 28px;
+  gap:0;
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:19px;font-weight:900;color:var(--secondary);
+  letter-spacing:-0.5px;
+  flex-shrink:0;
+  text-decoration:none;
+  cursor:pointer;
+}
+.nav-logo-icon{
+  width:34px;height:34px;flex-shrink:0;
+}
+.nav-logo-text{display:flex;align-items:baseline;gap:2px;}
+.nav-logo-text .brand{color:var(--secondary);letter-spacing:-0.5px;}
+.nav-logo-text .accent{color:var(--primary);}
+.nav-tabs{
+  display:flex;gap:2px;margin-left:28px;
+}
+.nav-tab{
+  padding:7px 15px;border-radius:9px;
+  font-size:14px;font-weight:500;color:var(--text-muted);
+  cursor:pointer;transition:var(--transition);background:transparent;
+  letter-spacing:0.2px;
+}
+.nav-tab:hover{background:#F3F4F6;color:var(--text);}
+.nav-tab.active{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(255,92,43,0.3);}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.btn-login{
+  padding:7px 16px;border-radius:9px;font-size:14px;font-weight:500;
+  border:1.5px solid var(--border);color:var(--text);background:transparent;
+  transition:var(--transition);
+}
+.btn-login:hover{border-color:var(--primary);color:var(--primary);background:#FFF5F0;}
+.btn-register{
+  padding:7px 16px;border-radius:9px;font-size:14px;font-weight:600;
+  background:var(--primary);color:#fff;
+  transition:var(--transition);
+  box-shadow:0 2px 10px rgba(255,92,43,0.25);
+}
+.btn-register:hover{background:var(--primary-dark);box-shadow:0 4px 16px rgba(255,92,43,0.4);transform:translateY(-1px);}
+.btn-org{
+  padding:7px 16px;border-radius:9px;font-size:14px;font-weight:500;
+  background:var(--secondary);color:#fff;
+  transition:var(--transition);
+}
+.btn-org:hover{background:#1e1f30;transform:translateY(-1px);}
+
+/* ===== 页面容器 ===== */
+.page{display:none;padding-top:64px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===== 首页 Hero ===== */
+.hero{
+  background:linear-gradient(135deg, #0D0E1A 0%, #111326 40%, #0c1a3a 100%);
+  padding:88px 28px 110px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-15%;right:-5%;
+  width:700px;height:700px;
+  background:radial-gradient(circle, rgba(255,92,43,0.18) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-5%;left:10%;
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(6,214,160,0.10) 0%, transparent 65%);
+  pointer-events:none;
+}
+/* 额外光晕 */
+.hero-glow{
+  position:absolute;top:20%;left:30%;
+  width:400px;height:400px;
+  background:radial-gradient(circle, rgba(255,209,102,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,92,43,0.15);border:1px solid rgba(255,92,43,0.35);
+  color:#FFB8A0;padding:6px 16px;border-radius:100px;
+  font-size:13px;font-weight:500;margin-bottom:28px;
+  letter-spacing:0.3px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#FF5C2B;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.hero h1{
+  font-size:clamp(38px,5.5vw,68px);font-weight:900;
+  color:#fff;line-height:1.12;letter-spacing:-1.5px;
+  margin-bottom:20px;
+}
+.hero h1 .highlight{
+  color:var(--accent);
+  background:linear-gradient(90deg,#FFD166,#FF9F1C);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:17px;color:rgba(255,255,255,0.55);
+  max-width:520px;line-height:1.8;margin-bottom:44px;
+  letter-spacing:0.2px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-hero-primary{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--primary),#FF8C42);color:#fff;
+  padding:14px 30px;border-radius:14px;
+  font-size:15px;font-weight:700;
+  transition:var(--transition);
+  box-shadow:0 6px 28px rgba(255,92,43,0.45);
+  letter-spacing:0.2px;
+}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,92,43,0.55);}
+.btn-hero-secondary{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.9);
+  padding:14px 30px;border-radius:14px;
+  font-size:15px;font-weight:600;border:1.5px solid rgba(255,255,255,0.18);
+  transition:var(--transition);backdrop-filter:blur(12px);
+  letter-spacing:0.2px;
+}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.35);}
+.hero-stats{
+  display:flex;gap:52px;margin-top:60px;padding-top:52px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+}
+.stat{display:flex;flex-direction:column;gap:4px;}
+.stat-num{font-size:34px;font-weight:900;color:#fff;letter-spacing:-1px;}
+.stat-num span{
+  background:linear-gradient(90deg,#FFD166,#FF9F1C);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.4);letter-spacing:0.3px;}
+
+/* ===== 浮动城市图标 ===== */
+.hero-floating{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:16px;opacity:0.15;
+  font-size:48px;animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(-50%);}
+  50%{transform:translateY(calc(-50% - 12px));}
+}
+
+/* ===== 分类筛选 ===== */
+.section{max-width:1100px;margin:0 auto;padding:56px 28px 0;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.section-title{font-size:26px;font-weight:800;color:var(--secondary);letter-spacing:-0.5px;}
+.section-title span{color:var(--primary);}
+.section-link{font-size:14px;color:var(--primary);font-weight:500;cursor:pointer;}
+
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.cat-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:100px;
+  font-size:14px;font-weight:500;
+  border:1.5px solid var(--border);background:#fff;color:var(--text-muted);
+  transition:var(--transition);cursor:pointer;
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.cat-btn:hover{border-color:var(--primary);color:var(--primary);background:#FFF5F0;}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 3px 12px rgba(255,92,43,0.3);}
+.cat-btn .cat-icon{font-size:15px;}
+
+/* ===== 搜索框 ===== */
+.search-bar{
+  display:flex;gap:10px;margin-bottom:28px;
+}
+.search-input-wrap{
+  flex:1;position:relative;
+}
+.search-input-wrap .icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--text-muted);font-size:16px;pointer-events:none;
+}
+.search-input{
+  width:100%;padding:12px 16px 12px 42px;
+  border:1.5px solid var(--border);border-radius:12px;
+  font-size:15px;background:#fff;color:var(--text);
+  transition:var(--transition);
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.search-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,92,43,0.1);}
+.search-input::placeholder{color:var(--text-light);}
+.btn-search{
+  padding:12px 24px;background:var(--primary);color:#fff;
+  border-radius:12px;font-size:15px;font-weight:600;
+  transition:var(--transition);
+  box-shadow:0 2px 10px rgba(255,92,43,0.25);
+}
+.btn-search:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,92,43,0.4);}
+
+/* ===== 课程卡片网格 ===== */
+.courses-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(285px,1fr));
+  gap:22px;
+  padding-bottom:60px;
+}
+.course-card{
+  background:var(--card-bg);border-radius:var(--radius);
+  overflow:hidden;transition:var(--transition);
+  border:1px solid rgba(0,0,0,0.06);cursor:pointer;
+  box-shadow:var(--shadow-card);
+}
+.course-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-hover);
+  border-color:transparent;
+}
+.course-img{
+  width:100%;height:180px;object-fit:cover;
+  background:linear-gradient(135deg,#f0f0f0,#e0e0e0);
+  display:flex;align-items:center;justify-content:center;
+  font-size:56px;position:relative;overflow:hidden;
+}
+.course-img-emoji{font-size:56px;}
+.course-img-badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(13,14,26,0.65);backdrop-filter:blur(8px);
+  color:#fff;padding:4px 10px;border-radius:100px;
+  font-size:11px;font-weight:500;letter-spacing:0.3px;
+}
+.course-img-hot{
+  position:absolute;top:12px;right:12px;
+  background:linear-gradient(135deg,var(--primary),#FF8C42);
+  color:#fff;padding:4px 10px;border-radius:100px;
+  font-size:11px;font-weight:700;
+}
+.course-body{padding:18px;}
+.course-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.tag{
+  padding:3px 10px;border-radius:100px;font-size:12px;font-weight:500;
+}
+.tag-skill{background:var(--tag-skill);color:var(--tag-skill-text);}
+.tag-sport{background:var(--tag-sport);color:var(--tag-sport-text);}
+.tag-art{background:var(--tag-art);color:var(--tag-art-text);}
+.tag-social{background:var(--tag-social);color:var(--tag-social-text);}
+.course-title{
+  font-size:16px;font-weight:700;color:var(--text);
+  margin-bottom:6px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  letter-spacing:0.1px;
+}
+.course-org{font-size:13px;color:var(--text-muted);margin-bottom:12px;}
+.course-meta{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  font-size:13px;color:var(--text-muted);
+}
+.course-meta-item{display:flex;align-items:center;gap:4px;}
+.course-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:12px;border-top:1px solid var(--border-light);
+}
+.course-price{
+  font-size:20px;font-weight:800;color:var(--primary);
+}
+.course-price .unit{font-size:13px;font-weight:500;}
+.course-price.free{color:var(--success);}
+.btn-enroll{
+  padding:8px 18px;background:linear-gradient(135deg,var(--primary),#FF8C42);color:#fff;
+  border-radius:9px;font-size:13px;font-weight:600;
+  transition:var(--transition);
+  box-shadow:0 2px 10px rgba(255,92,43,0.25);
+}
+.btn-enroll:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,92,43,0.4);}
+.btn-enrolled{
+  padding:8px 18px;background:#F3F4F6;color:var(--text-muted);
+  border-radius:9px;font-size:13px;font-weight:600;
+}
+
+/* ===== 课程详情弹窗 ===== */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:#fff;border-radius:24px;width:100%;max-width:640px;
+  max-height:90vh;overflow-y:auto;
+  animation:modalIn .22s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 24px 80px rgba(0,0,0,0.2);
+}
+@keyframes modalIn{
+  from{opacity:0;transform:scale(.95) translateY(10px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.modal-header{
+  position:relative;height:220px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:80px;overflow:hidden;
+}
+.modal-header-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1A1A2E,#0F3460);
+}
+.modal-header-emoji{position:relative;z-index:1;}
+.modal-close{
+  position:absolute;top:16px;right:16px;z-index:2;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.2);color:#fff;
+  font-size:18px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.35);}
+.modal-body{padding:28px;}
+.modal-tags{display:flex;gap:6px;margin-bottom:12px;}
+.modal-title{font-size:24px;font-weight:800;margin-bottom:6px;}
+.modal-org{font-size:14px;color:var(--text-muted);margin-bottom:20px;}
+.modal-info-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-bottom:24px;
+}
+.modal-info-item{
+  background:var(--bg);border-radius:12px;padding:12px 16px;
+}
+.modal-info-label{font-size:12px;color:var(--text-muted);margin-bottom:4px;}
+.modal-info-value{font-size:15px;font-weight:600;}
+.modal-section-title{font-size:16px;font-weight:700;margin-bottom:12px;}
+.modal-desc{font-size:14px;line-height:1.8;color:var(--text-muted);margin-bottom:24px;}
+.modal-schedule{margin-bottom:24px;}
+.schedule-item{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.schedule-item:last-child{border-bottom:none;}
+.schedule-date{font-weight:600;min-width:80px;}
+.schedule-info{color:var(--text-muted);}
+.modal-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;border-top:1px solid var(--border);
+  position:sticky;bottom:0;background:#fff;
+}
+.modal-price{font-size:28px;font-weight:900;color:var(--primary);}
+.modal-price .old{font-size:14px;color:var(--text-muted);text-decoration:line-through;font-weight:400;margin-left:8px;}
+.btn-enroll-big{
+  padding:14px 32px;background:var(--primary);color:#fff;
+  border-radius:12px;font-size:16px;font-weight:700;
+  transition:all .2s;
+}
+.btn-enroll-big:hover{background:var(--primary-dark);transform:translateY(-1px);}
+
+/* ===== 报名成功提示 ===== */
+.toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--secondary);color:#fff;
+  padding:12px 24px;border-radius:12px;font-size:14px;font-weight:500;
+  z-index:3000;opacity:0;transition:all .3s;pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== 组织入驻模块 ===== */
+.org-hero{
+  background:linear-gradient(135deg,#0F3460 0%,#16213E 100%);
+  padding:60px 24px 70px;text-align:center;
+}
+.org-hero h1{font-size:40px;font-weight:900;color:#fff;margin-bottom:12px;}
+.org-hero h1 span{color:var(--accent);}
+.org-hero p{font-size:17px;color:rgba(255,255,255,0.65);max-width:480px;margin:0 auto 32px;}
+.btn-start-org{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:var(--secondary);
+  padding:14px 32px;border-radius:12px;
+  font-size:16px;font-weight:800;
+  transition:all .2s;
+}
+.btn-start-org:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,209,102,0.4);}
+
+.org-features{
+  max-width:1100px;margin:60px auto;padding:0 24px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.org-feature{
+  background:#fff;border-radius:var(--radius);padding:28px;
+  border:1px solid var(--border);text-align:center;
+}
+.org-feature-icon{font-size:40px;margin-bottom:16px;}
+.org-feature-title{font-size:17px;font-weight:700;margin-bottom:8px;}
+.org-feature-desc{font-size:14px;color:var(--text-muted);line-height:1.7;}
+
+/* ===== 发布课程表单 ===== */
+.publish-section{max-width:720px;margin:0 auto;padding:40px 24px 60px;}
+.publish-title{font-size:26px;font-weight:800;margin-bottom:32px;text-align:center;}
+.publish-title span{color:var(--primary);}
+.form-group{margin-bottom:24px;}
+.form-label{
+  display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text);
+}
+.form-label .required{color:var(--primary);}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--border);border-radius:12px;
+  font-size:15px;color:var(--text);background:#fff;
+  transition:border-color .2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--primary);}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-hint{font-size:12px;color:var(--text-muted);margin-top:6px;}
+
+.cat-picker{display:flex;gap:8px;flex-wrap:wrap;}
+.cat-pick-btn{
+  padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);
+  font-size:13px;font-weight:500;background:#fff;color:var(--text-muted);
+  cursor:pointer;transition:all .2s;
+}
+.cat-pick-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+.schedule-builder{margin-top:8px;}
+.schedule-row{
+  display:flex;gap:8px;align-items:center;margin-bottom:8px;
+}
+.schedule-row .form-input{flex:1;}
+.btn-del-schedule{
+  width:32px;height:32px;border-radius:8px;
+  background:#FEF2F2;color:#EF4444;font-size:16px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.btn-add-schedule{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:8px;
+  border:1.5px dashed var(--border);color:var(--text-muted);
+  background:transparent;font-size:13px;cursor:pointer;
+  transition:all .2s;
+}
+.btn-add-schedule:hover{border-color:var(--primary);color:var(--primary);}
+
+.image-upload{
+  width:100%;height:160px;border:2px dashed var(--border);
+  border-radius:12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;transition:all .2s;color:var(--text-muted);
+}
+.image-upload:hover{border-color:var(--primary);color:var(--primary);}
+.image-upload-icon{font-size:36px;}
+.image-upload-text{font-size:14px;font-weight:500;}
+
+.btn-publish{
+  width:100%;padding:16px;background:var(--primary);color:#fff;
+  border-radius:12px;font-size:17px;font-weight:700;
+  transition:all .2s;margin-top:8px;
+}
+.btn-publish:hover{background:var(--primary-dark);}
+
+/* ===== 已发布课程管理 ===== */
+.manage-section{max-width:1100px;margin:0 auto;padding:40px 24px 60px;}
+.manage-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+}
+.manage-title{font-size:22px;font-weight:800;}
+.btn-new-course{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 20px;background:var(--primary);color:#fff;
+  border-radius:10px;font-size:14px;font-weight:600;
+  transition:all .2s;
+}
+.btn-new-course:hover{background:var(--primary-dark);}
+.manage-list{display:flex;flex-direction:column;gap:16px;}
+.manage-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 24px;
+  display:flex;align-items:center;gap:20px;
+}
+.manage-card-emoji{font-size:40px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;}
+.manage-card-info{flex:1;}
+.manage-card-title{font-size:16px;font-weight:700;margin-bottom:4px;}
+.manage-card-meta{font-size:13px;color:var(--text-muted);}
+.manage-card-stats{
+  display:flex;gap:24px;text-align:center;
+}
+.manage-stat{display:flex;flex-direction:column;gap:2px;}
+.manage-stat-num{font-size:20px;font-weight:800;color:var(--primary);}
+.manage-stat-label{font-size:12px;color:var(--text-muted);}
+.manage-card-actions{display:flex;gap:8px;}
+.btn-edit{
+  padding:8px 14px;border-radius:8px;
+  border:1.5px solid var(--border);font-size:13px;color:var(--text-muted);
+  background:transparent;cursor:pointer;transition:all .2s;
+}
+.btn-edit:hover{border-color:var(--primary);color:var(--primary);}
+.btn-manage-enroll{
+  padding:8px 14px;border-radius:8px;
+  background:var(--secondary);color:#fff;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;
+}
+
+/* ===== 状态标签 ===== */
+.status-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;
+}
+.status-open{background:#ECFDF5;color:#059669;}
+.status-full{background:#FEF2F2;color:#EF4444;}
+.status-draft{background:#F3F4F6;color:#6B7280;}
+.status-soon{background:#FFF7ED;color:#EA580C;}
+
+/* ===== 我的课程 (用户端) ===== */
+.my-section{max-width:900px;margin:0 auto;padding:40px 24px 60px;}
+.my-title{font-size:24px;font-weight:800;margin-bottom:24px;}
+.my-title span{color:var(--primary);}
+.my-tabs{display:flex;gap:4px;margin-bottom:28px;background:var(--bg);padding:4px;border-radius:12px;width:fit-content;}
+.my-tab{
+  padding:8px 20px;border-radius:9px;font-size:14px;font-weight:500;
+  color:var(--text-muted);cursor:pointer;transition:all .2s;background:transparent;
+}
+.my-tab.active{background:#fff;color:var(--text);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.enrolled-list{display:flex;flex-direction:column;gap:14px;}
+.enrolled-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;display:flex;align-items:center;gap:16px;
+}
+.enrolled-emoji{font-size:36px;width:52px;height:52px;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.enrolled-info{flex:1;}
+.enrolled-title{font-size:15px;font-weight:700;margin-bottom:3px;}
+.enrolled-meta{font-size:13px;color:var(--text-muted);}
+.enrolled-actions{display:flex;gap:8px;}
+.btn-view-course{
+  padding:8px 16px;background:var(--bg);color:var(--text);
+  border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;border:1.5px solid var(--border);
+}
+.btn-view-course:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ===== 空状态 ===== */
+.empty-state{
+  text-align:center;padding:60px 24px;color:var(--text-muted);
+}
+.empty-state .icon{font-size:52px;margin-bottom:16px;}
+.empty-state p{font-size:15px;}
+
+/* ===== 登录/注册弹窗 ===== */
+.auth-modal-overlay{
+  display:none;position:fixed;inset:0;z-index:3000;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.auth-modal-overlay.open{display:flex;}
+.auth-modal{
+  background:#fff;border-radius:24px;width:100%;max-width:420px;
+  padding:40px 36px 32px;position:relative;
+  animation:modalIn .25s ease;
+}
+.auth-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--bg);color:var(--text-muted);
+  font-size:16px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;transition:background .2s;
+}
+.auth-close:hover{background:#e5e7eb;}
+.auth-logo{text-align:center;font-size:32px;margin-bottom:4px;}
+.auth-title{text-align:center;font-size:22px;font-weight:800;margin-bottom:4px;}
+.auth-sub{text-align:center;font-size:14px;color:var(--text-muted);margin-bottom:28px;}
+.auth-tabs{display:flex;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:24px;}
+.auth-tab{
+  flex:1;padding:8px;border-radius:7px;border:none;font-size:14px;font-weight:500;
+  color:var(--text-muted);cursor:pointer;background:transparent;transition:all .2s;
+}
+.auth-tab.active{background:#fff;color:var(--text);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.auth-form{display:flex;flex-direction:column;gap:14px;}
+.auth-input{
+  width:100%;padding:13px 16px;
+  border:1.5px solid var(--border);border-radius:12px;
+  font-size:15px;color:var(--text);
+  transition:border-color .2s;
+}
+.auth-input:focus{border-color:var(--primary);outline:none;}
+.auth-input::placeholder{color:#b0b5bf;}
+.btn-auth-submit{
+  width:100%;padding:14px;background:var(--primary);color:#fff;
+  border-radius:12px;font-size:16px;font-weight:700;border:none;
+  cursor:pointer;transition:all .2s;margin-top:4px;
+}
+.btn-auth-submit:hover{background:var(--primary-dark);}
+.auth-divider{
+  display:flex;align-items:center;gap:12px;margin:4px 0;
+  color:var(--text-muted);font-size:13px;
+}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-third{display:flex;gap:10px;}
+.btn-third{
+  flex:1;padding:11px;border-radius:10px;border:1.5px solid var(--border);
+  font-size:13px;font-weight:500;background:#fff;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-third:hover{border-color:#aaa;}
+.auth-footer{text-align:center;font-size:13px;color:var(--text-muted);margin-top:16px;}
+.auth-footer a{color:var(--primary);cursor:pointer;font-weight:500;}
+
+/* 用户头像（登录后） */
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:2px solid transparent;transition:border-color .2s;
+}
+.user-avatar:hover{border-color:var(--primary-dark);}
+
+/* ===== 底部 ===== */
+.footer{
+  background:#0D0E1A;color:rgba(255,255,255,0.4);
+  padding:48px 28px 32px;
+  font-size:14px;line-height:2;
+}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:32px;padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+}
+.footer-brand{}
+.footer-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:18px;font-weight:900;color:#fff;margin-bottom:10px;
+}
+.footer-logo svg{opacity:.9;}
+.footer-logo .accent{color:var(--primary);}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.7;max-width:220px;}
+.footer-links{display:flex;gap:48px;flex-wrap:wrap;}
+.footer-col h4{font-size:13px;font-weight:700;color:rgba(255,255,255,0.7);margin-bottom:12px;letter-spacing:0.5px;}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,0.35);
+  cursor:pointer;transition:var(--transition);line-height:2;
+}
+.footer-col a:hover{color:rgba(255,255,255,0.8);}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:24px;font-size:12px;
+  color:rgba(255,255,255,0.2);
+  flex-wrap:wrap;gap:8px;
+}
+.footer-bottom a{color:rgba(255,255,255,0.3);}
+.footer-bottom a:hover{color:rgba(255,255,255,0.6);}
+
+/* ===== 子页面通用样式 ===== */
+.sub-hero{
+  background:linear-gradient(135deg,#0D0E1A 0%,#0c1a3a 100%);
+  padding:60px 28px 70px;text-align:center;position:relative;overflow:hidden;
+}
+.sub-hero::before{
+  content:'';position:absolute;top:-20%;right:-10%;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,107,53,0.2) 0%,transparent 70%);
+  pointer-events:none;
+}
+.sub-hero-icon{font-size:52px;margin-bottom:16px;}
+.sub-hero h1{font-size:clamp(28px,4vw,44px);font-weight:900;color:#fff;margin-bottom:12px;}
+.sub-hero p{font-size:16px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto;}
+
+.sub-content{max-width:860px;margin:0 auto;padding:56px 24px 80px;}
+
+/* 关于我们 */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0;}
+.about-card{background:#fff;border-radius:var(--radius);padding:28px 24px;border:1px solid var(--border);text-align:center;}
+.about-card-icon{font-size:36px;margin-bottom:12px;}
+.about-card-title{font-size:16px;font-weight:700;margin-bottom:8px;}
+.about-card-desc{font-size:13px;color:var(--text-muted);line-height:1.8;}
+.about-story{background:#fff;border-radius:var(--radius);padding:32px 36px;border:1px solid var(--border);margin-bottom:24px;}
+.about-story h2{font-size:20px;font-weight:800;margin-bottom:16px;color:var(--secondary);}
+.about-story p{font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:14px;}
+.about-story p:last-child{margin-bottom:0;}
+.about-team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0;}
+.team-card{background:#fff;border-radius:var(--radius);padding:20px 16px;border:1px solid var(--border);text-align:center;}
+.team-avatar{width:60px;height:60px;border-radius:50%;background:var(--primary);color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+.team-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+.team-role{font-size:12px;color:var(--text-muted);}
+.about-contact{background:linear-gradient(135deg,#FF6B35,#FF9F1C);border-radius:var(--radius);padding:32px;text-align:center;color:#fff;margin-top:24px;}
+.about-contact h3{font-size:20px;font-weight:800;margin-bottom:8px;}
+.about-contact p{font-size:14px;opacity:.9;margin-bottom:20px;}
+.about-contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.contact-btn{background:rgba(255,255,255,0.25);color:#fff;border:1.5px solid rgba(255,255,255,0.5);padding:10px 22px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.contact-btn:hover{background:rgba(255,255,255,0.4);}
+
+/* 合作入驻 */
+.partner-steps{display:flex;flex-direction:column;gap:0;margin:32px 0;}
+.partner-step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border);}
+.partner-step:last-child{border-bottom:none;}
+.step-num{
+  width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;
+  font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step-body h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+.step-body p{font-size:14px;color:var(--text-muted);line-height:1.8;}
+.partner-types{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0;}
+.partner-type{background:#fff;border-radius:var(--radius);padding:24px;border:1px solid var(--border);}
+.partner-type-icon{font-size:32px;margin-bottom:10px;}
+.partner-type-title{font-size:15px;font-weight:700;margin-bottom:6px;}
+.partner-type-desc{font-size:13px;color:var(--text-muted);line-height:1.7;}
+.partner-form-box{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:32px;margin-top:32px;}
+.partner-form-box h2{font-size:20px;font-weight:800;margin-bottom:24px;}
+.partner-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* 帮助中心 */
+.help-search{background:#fff;border-radius:16px;border:1px solid var(--border);padding:24px;margin-bottom:32px;display:flex;gap:12px;}
+.help-search .search-input{flex:1;}
+.faq-group{margin-bottom:32px;}
+.faq-group-title{font-size:18px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.faq-item{background:#fff;border-radius:12px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden;cursor:pointer;}
+.faq-q{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;transition:background .2s;}
+.faq-q:hover{background:#fafafa;}
+.faq-arrow{font-size:12px;color:var(--text-muted);transition:transform .25s;}
+.faq-a{display:none;padding:0 20px 16px;font-size:14px;color:var(--text-muted);line-height:1.9;border-top:1px solid var(--border);}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-item.open .faq-a{display:block;}
+.help-contact-bar{background:linear-gradient(90deg,#1A1A2E,#0F3460);border-radius:var(--radius);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.help-contact-bar h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:4px;}
+.help-contact-bar p{font-size:13px;color:rgba(255,255,255,0.6);}
+.help-contact-btns{display:flex;gap:10px;flex-shrink:0;}
+.btn-help-contact{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-help-wechat{background:var(--success);color:#fff;border:none;}
+.btn-help-wechat:hover{background:#059669;}
+.btn-help-email{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);}
+.btn-help-email:hover{background:rgba(255,255,255,0.1);}
+
+/* 用户协议 / 隐私政策 */
+.legal-doc{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:40px 48px;}
+.legal-doc h2{font-size:19px;font-weight:800;margin:28px 0 12px;color:var(--secondary);}
+.legal-doc h2:first-child{margin-top:0;}
+.legal-doc p{font-size:14px;color:var(--text-muted);line-height:1.95;margin-bottom:12px;}
+.legal-doc ul{padding-left:20px;margin-bottom:12px;}
+.legal-doc ul li{font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:6px;}
+.legal-meta{font-size:12px;color:var(--text-muted);margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.legal-toc{background:var(--bg);border-radius:12px;padding:20px 24px;margin-bottom:32px;}
+.legal-toc h3{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text-muted);}
+.legal-toc a{display:block;font-size:13px;color:var(--primary);padding:4px 0;cursor:pointer;}
+.legal-toc a:hover{text-decoration:underline;}
+
+/* 返回按钮 */
+.back-bar{max-width:860px;margin:0 auto;padding:20px 24px 0;display:flex;align-items:center;gap:10px;}
+.btn-back{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:8px;
+  background:var(--bg);border:1.5px solid var(--border);
+  font-size:14px;color:var(--text-muted);cursor:pointer;transition:all .2s;
+}
+.btn-back:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ===== 响应式 ===== */
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr 1fr;}
+  .about-team{grid-template-columns:1fr 1fr;}
+  .partner-types{grid-template-columns:1fr;}
+  .partner-form-grid{grid-template-columns:1fr;}
+  .legal-doc{padding:24px 20px;}
+  .help-contact-bar{flex-direction:column;align-items:flex-start;}
+  .help-contact-btns{width:100%;}
+  .btn-help-contact{flex:1;text-align:center;}
+  .hero{padding:60px 16px 80px;}
+  .hero h1{font-size:32px;}
+  .hero-stats{gap:24px;}
+  .org-features{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .manage-card{flex-wrap:wrap;}
+  .manage-card-stats{gap:16px;}
+  .hero-floating{display:none;}
+  .nav-tabs{display:none;}
+}
+}
+
+/* ===== 学员列表弹窗 ===== */
+.student-modal{max-width:600px;}
+.student-modal-header{padding:24px 28px 0;border-bottom:1px solid var(--border);}
+.student-modal-title{font-size:20px;font-weight:800;margin-bottom:6px;}
+.student-modal-meta{font-size:13px;color:var(--text-muted);margin-bottom:16px;}
+.student-list{padding:16px 28px 28px;max-height:480px;overflow-y:auto;}
+.student-search{padding:16px 28px 0;}
+.student-row{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:12px;background:var(--bg);margin-bottom:10px;
+  transition:background .15s;
+}
+.student-row:hover{background:#F0F0F0;}
+.student-avatar-sm{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.student-info{flex:1;}
+.student-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+.student-contact{font-size:12px;color:var(--text-muted);}
+.student-badge{font-size:11px;padding:2px 8px;border-radius:100px;}
+.student-badge-paid{background:#ECFDF5;color:#059669;}
+.student-badge-free{background:#EEF2FF;color:#4F46E5;}
+.student-export{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 28px 20px;border-top:1px solid var(--border);
+}
+.student-total{font-size:13px;color:var(--text-muted);}
+.btn-export{padding:8px 18px;background:var(--secondary);color:#fff;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+
+/* ===== 审核状态 ===== */
+.status-review{background:#FFF7ED;color:#D97706;}
+.status-rejected{background:#FEF2F2;color:#DC2626;}
+.review-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#FFF7ED;color:#D97706;
+  padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;
+  border:1px solid #FDE68A;
+}
+.review-notice{
+  background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:#92400E;line-height:1.7;
+}
+.review-notice-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+
+/* ===== 社区页面 ===== */
+#page-social{background:var(--bg);}
+.social-top{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:16px 24px;position:sticky;top:64px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.social-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;}
+.social-filter-btn{
+  padding:6px 16px;border-radius:100px;font-size:13px;font-weight:500;
+  border:1.5px solid var(--border);background:#fff;color:var(--text-muted);
+  cursor:pointer;white-space:nowrap;transition:all .2s;
+}
+.social-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.btn-new-post{
+  display:flex;align-items:center;gap:6px;
+  padding:9px 18px;background:var(--primary);color:#fff;
+  border-radius:10px;font-size:13px;font-weight:600;flex-shrink:0;
+  transition:all .2s;
+}
+.btn-new-post:hover{background:var(--primary-dark);}
+
+.social-main{max-width:1100px;margin:0 auto;padding:28px 24px 80px;}
+.social-grid{
+  columns:3;column-gap:20px;
+}
+@media(max-width:1024px){.social-grid{columns:2;}}
+@media(max-width:600px){.social-grid{columns:1;}}
+
+.post-card{
+  break-inside:avoid;background:#fff;
+  border-radius:var(--radius);border:1px solid var(--border);
+  overflow:hidden;margin-bottom:20px;cursor:pointer;
+  transition:all .25s;
+}
+.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:transparent;}
+.post-img{
+  width:100%;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;position:relative;overflow:hidden;
+}
+.post-img-emoji{padding:28px 0;}
+.post-img img{width:100%;display:block;object-fit:cover;}
+.post-type-badge{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);
+  color:#fff;padding:3px 9px;border-radius:100px;
+  font-size:11px;font-weight:600;
+}
+.post-body{padding:14px 16px;}
+.post-author{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.post-author-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--primary);color:#fff;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.post-author-name{font-size:13px;font-weight:600;color:var(--text);}
+.post-author-time{font-size:11px;color:var(--text-muted);margin-left:auto;}
+.post-title{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.post-excerpt{font-size:13px;color:var(--text-muted);line-height:1.7;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  margin-bottom:10px;}
+.post-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.post-tag{
+  padding:3px 10px;border-radius:100px;font-size:11px;font-weight:500;
+  background:var(--bg);color:var(--text-muted);
+}
+.post-footer{
+  display:flex;gap:16px;padding-top:10px;border-top:1px solid var(--border);
+}
+.post-action{
+  display:flex;align-items:center;gap:5px;
+  font-size:13px;color:var(--text-muted);cursor:pointer;
+  transition:color .2s;background:none;border:none;padding:0;
+}
+.post-action:hover{color:var(--primary);}
+.post-action.liked{color:#EF4444;}
+.post-action.liked .post-action-icon{color:#EF4444;}
+.post-action-icon{font-size:15px;}
+
+/* 发布动态弹窗 */
+.new-post-modal{max-width:580px;}
+.new-post-modal-header{padding:24px 28px 16px;border-bottom:1px solid var(--border);}
+.new-post-modal-title{font-size:18px;font-weight:800;}
+.new-post-body{padding:20px 28px;}
+.post-type-pick{display:flex;gap:10px;margin-bottom:20px;}
+.post-type-btn{
+  flex:1;padding:12px;border-radius:12px;
+  border:2px solid var(--border);background:#fff;
+  text-align:center;cursor:pointer;transition:all .2s;
+}
+.post-type-btn.selected{border-color:var(--primary);background:#FFF5F0;}
+.post-type-btn-icon{font-size:24px;margin-bottom:4px;}
+.post-type-btn-label{font-size:13px;font-weight:600;color:var(--text-muted);}
+.post-type-btn.selected .post-type-btn-label{color:var(--primary);}
+.new-post-footer{padding:0 28px 24px;display:flex;gap:10px;justify-content:flex-end;}
+
+/* 帖子详情弹窗 */
+.post-detail-modal{max-width:660px;}
+.post-detail-img{
+  width:100%;max-height:340px;object-fit:cover;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;
+  font-size:72px;min-height:180px;
+}
+.post-detail-body{padding:24px 28px;}
+.post-detail-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.post-detail-author-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--primary);color:#fff;font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.post-detail-author-info{flex:1;}
+.post-detail-author-name{font-size:14px;font-weight:700;}
+.post-detail-time{font-size:12px;color:var(--text-muted);}
+.post-detail-title{font-size:20px;font-weight:800;margin-bottom:12px;}
+.post-detail-content{font-size:14px;color:var(--text-muted);line-height:1.9;margin-bottom:16px;}
+.post-detail-course-ref{
+  background:#FFF5F0;border:1px solid #FFCDB4;border-radius:12px;
+  padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+}
+.post-detail-course-ref:hover{background:#FFE8D6;}
+.post-detail-course-ref-icon{font-size:24px;}
+.post-detail-course-ref-info{flex:1;}
+.post-detail-course-ref-title{font-size:13px;font-weight:700;margin-bottom:2px;}
+.post-detail-course-ref-sub{font-size:12px;color:var(--text-muted);}
+.post-detail-actions{
+  display:flex;gap:20px;padding:16px 0;border-top:1px solid var(--border);margin-bottom:16px;
+}
+.post-detail-action{
+  display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;
+  color:var(--text-muted);cursor:pointer;transition:color .2s;background:none;border:none;
+}
+.post-detail-action:hover{color:var(--primary);}
+.post-detail-action.liked{color:#EF4444;}
+.comments-section{}
+.comments-title{font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text);}
+.comment-item{display:flex;gap:10px;margin-bottom:14px;}
+.comment-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:var(--secondary);color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.comment-body{flex:1;}
+.comment-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.comment-text{font-size:13px;color:var(--text-muted);line-height:1.7;}
+.comment-input-row{display:flex;gap:10px;margin-top:12px;}
+.comment-input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;}
+.comment-input:focus{border-color:var(--primary);}
+.btn-comment-send{padding:10px 18px;background:var(--primary);color:#fff;border-radius:10px;font-size:13px;font-weight:600;}
+
+/* ===== 个人主页 ===== */
+.profile-hero{
+  background:linear-gradient(135deg,#1A1A2E,#0F3460);
+  padding:40px 24px 80px;position:relative;
+}
+.profile-cover-actions{
+  display:flex;justify-content:flex-end;margin-bottom:16px;gap:8px;
+}
+.profile-user-info{
+  display:flex;align-items:flex-end;gap:20px;
+  max-width:860px;margin:0 auto;
+}
+.profile-avatar-wrap{position:relative;}
+.profile-avatar{
+  width:90px;height:90px;border-radius:50%;
+  background:var(--primary);color:#fff;
+  font-size:36px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:4px solid #fff;box-shadow:0 4px 20px rgba(0,0,0,0.3);
+}
+.profile-info-right{flex:1;padding-bottom:6px;}
+.profile-name{font-size:24px;font-weight:900;color:#fff;margin-bottom:4px;}
+.profile-bio{font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:10px;}
+.profile-stats-row{display:flex;gap:24px;}
+.profile-stat{text-align:center;}
+.profile-stat-num{font-size:18px;font-weight:800;color:#fff;}
+.profile-stat-label{font-size:12px;color:rgba(255,255,255,0.6);}
+.profile-actions-row{display:flex;gap:10px;padding-bottom:6px;}
+.btn-edit-profile{
+  padding:8px 20px;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,0.5);color:#fff;
+  background:transparent;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.btn-edit-profile:hover{background:rgba(255,255,255,0.15);}
+.btn-new-moment{
+  padding:8px 20px;border-radius:10px;
+  background:var(--primary);color:#fff;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.btn-new-moment:hover{background:var(--primary-dark);}
+
+.profile-content{max-width:860px;margin:0 auto;padding:28px 24px 80px;}
+.profile-tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:24px;}
+.profile-tab{
+  padding:10px 20px;font-size:14px;font-weight:600;
+  color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.profile-tab.active{color:var(--primary);border-bottom-color:var(--primary);}
+
+.moments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.moment-thumb{
+  aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:pointer;position:relative;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:36px;
+  transition:all .2s;
+}
+.moment-thumb:hover{transform:scale(1.02);}
+.moment-thumb img{width:100%;height:100%;object-fit:cover;}
+.moment-type-icon{
+  position:absolute;bottom:6px;right:8px;
+  font-size:16px;
+}
+.moments-feed{display:flex;flex-direction:column;gap:16px;}
+.moment-card{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--border);
+  padding:18px 20px;
+}
+.moment-card-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.moment-type-tag{
+  padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;
+}
+.moment-type-photo{background:#FFF0F0;color:#EF4444;}
+.moment-type-video{background:#EFF6FF;color:#3B82F6;}
+.moment-type-live{background:#F0FDF4;color:#10B981;}
+.moment-card-text{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:12px;}
+.moment-card-img{
+  width:100%;max-height:260px;border-radius:10px;object-fit:cover;margin-bottom:12px;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:48px;min-height:120px;
+}
+.moment-card-footer{
+  display:flex;gap:16px;padding-top:10px;border-top:1px solid var(--border);
+}
+
+/* 发布动态弹窗 live 颜色 */
+.post-type-btn.selected-live{border-color:#10B981;background:#F0FDF4;}
+.post-type-btn.selected-live .post-type-btn-label{color:#10B981;}
+
+/* ===== 数字动画 ===== */
+.section-divider{
+  max-width:1100px;margin:0 auto 0;padding:0 24px;
+}
+.divider-line{border:none;border-top:1px solid var(--border);margin:0;}
+
+/* ===== 夜间推荐Banner ===== */
+.night-banner{
+  background:linear-gradient(90deg,#FF6B35 0%,#FF9F1C 100%);
+  margin:40px 24px;border-radius:20px;
+  padding:24px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1052px;margin:40px auto;
+  position:relative;overflow:hidden;
+}
+.night-banner::before{
+  content:'🌙';position:absolute;right:120px;top:50%;transform:translateY(-50%);
+  font-size:80px;opacity:0.2;
+}
+.night-banner-text h3{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;}
+.night-banner-text p{font-size:14px;color:rgba(255,255,255,0.85);}
+.btn-night{
+  background:#fff;color:var(--primary);
+  padding:10px 24px;border-radius:10px;font-size:14px;font-weight:700;
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.btn-night:hover{transform:scale(1.03);}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="nav-logo" onclick="switchPage('home')">
+    <svg class="nav-logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 外圆背景 -->
+      <circle cx="17" cy="17" r="17" fill="#1A1A2E"/>
+      <!-- 月牙 -->
+      <path d="M22 10.5C18.41 10.5 15.5 13.41 15.5 17C15.5 20.59 18.41 23.5 22 23.5C22.74 23.5 23.45 23.38 24.11 23.16C22.63 24.62 20.62 25.5 18.4 25.5C13.99 25.5 10.4 21.91 10.4 17.5C10.4 13.09 13.99 9.5 18.4 9.5C20.62 9.5 22.63 10.38 24.11 11.84C23.45 11.62 22.74 11.5 22 10.5Z" fill="#FFD166"/>
+      <!-- 星星 -->
+      <circle cx="24.5" cy="14" r="1.2" fill="#FF6B35"/>
+      <circle cx="27" cy="19" r="0.8" fill="#FFD166" opacity="0.7"/>
+      <circle cx="22.5" cy="22.5" r="0.6" fill="#fff" opacity="0.5"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="brand">武汉</span><span class="accent">夜校</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('home')">发现课程</button>
+    <button class="nav-tab" onclick="switchPage('social')">社区</button>
+    <button class="nav-tab" onclick="switchPage('my')">我的课程</button>
+    <button class="nav-tab" onclick="switchPage('org')">组织入驻</button>
+    <button class="nav-tab" onclick="switchPage('profile')">我</button>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn-login" onclick="openAuth('login')">登录</button>
+    <button class="btn-register" onclick="openAuth('register')">免费注册</button>
+    <button class="btn-org" onclick="switchPage('org')">🏫 我要开课</button>
+  </div>
+</nav>
+
+<!-- ===== 首页 ===== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> 武汉最大下班族学习平台</div>
+      <h1>下班后，<br>遇见更好的<span class="highlight">自己</span></h1>
+      <p class="hero-sub">技能提升、健身运动、艺术创作、社交活动——一站搞定你的夜间生活，告别无聊摸鱼</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollToSection()">
+          🔍 探索课程
+        </button>
+        <button class="btn-hero-secondary" onclick="switchPage('org')">
+          🏫 我要开课
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">2,<span>400</span>+</div>
+          <div class="stat-label">在读学员</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span>186</span></div>
+          <div class="stat-label">精选课程</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span>64</span></div>
+          <div class="stat-label">合作机构</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span>18</span></div>
+          <div class="stat-label">热门城区</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-floating">🏙️</div>
+  </section>
+
+  <!-- 主内容区 -->
+  <div id="courses-section" class="section">
+    <!-- 搜索 -->
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="icon">🔍</span>
+        <input class="search-input" id="search-input" type="text" placeholder="搜索课程、技能、机构名称…" oninput="filterCourses()">
+      </div>
+      <button class="btn-search" onclick="filterCourses()">搜索</button>
+    </div>
+
+    <!-- 分类 -->
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-cat="all" onclick="selectCat(this,'all')"><span class="cat-icon">✨</span>全部</button>
+      <button class="cat-btn" data-cat="skill" onclick="selectCat(this,'skill')"><span class="cat-icon">💻</span>技能提升</button>
+      <button class="cat-btn" data-cat="sport" onclick="selectCat(this,'sport')"><span class="cat-icon">🏃</span>运动健身</button>
+      <button class="cat-btn" data-cat="art" onclick="selectCat(this,'art')"><span class="cat-icon">🎨</span>艺术创作</button>
+      <button class="cat-btn" data-cat="social" onclick="selectCat(this,'social')"><span class="cat-icon">🍷</span>社交兴趣</button>
+      <button class="cat-btn" data-cat="finance" onclick="selectCat(this,'finance')"><span class="cat-icon">📈</span>财商理财</button>
+      <button class="cat-btn" data-cat="lang" onclick="selectCat(this,'lang')"><span class="cat-icon">🌍</span>外语口语</button>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">热门课程 <span>🔥</span></div>
+      <span class="section-link">查看全部 →</span>
+    </div>
+
+    <!-- 课程网格 -->
+    <div class="courses-grid" id="courses-grid"></div>
+  </div>
+
+  <!-- 夜间推荐Banner -->
+  <div class="night-banner">
+    <div class="night-banner-text">
+      <h3>🌙 今晚想做什么？</h3>
+      <p>每天18:00更新今晚推荐课程，专为下班族设计，告别内耗</p>
+    </div>
+    <button class="btn-night" onclick="showToast('🌙 今晚推荐已为你更新！')">查看今晚推荐</button>
+  </div>
+
+  <div class="section-divider" style="padding-bottom:60px;"></div>
+</div>
+
+<!-- ===== 我的课程 ===== -->
+<div id="page-my" class="page">
+  <div class="my-section">
+    <div class="my-title">我的课程 <span>📚</span></div>
+
+    <div class="my-tabs">
+      <button class="my-tab active" onclick="switchMyTab(this,'enrolled')">已报名</button>
+      <button class="my-tab" onclick="switchMyTab(this,'wishlist')">收藏夹</button>
+      <button class="my-tab" onclick="switchMyTab(this,'history')">历史记录</button>
+    </div>
+
+    <div id="my-enrolled" class="enrolled-list"></div>
+    <div id="my-wishlist" class="enrolled-list" style="display:none;"></div>
+    <div id="my-history" class="enrolled-list" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===== 组织入驻 ===== -->
+<div id="page-org" class="page">
+
+  <!-- 入驻 Hero -->
+  <div class="org-hero">
+    <h1>开设你的夜校<span>课程</span></h1>
+    <p>加入武汉夜校，触达数千名渴望成长的下班族，打造属于你的品牌课堂</p>
+    <button class="btn-start-org" onclick="scrollToPublish()">🚀 立即发布课程</button>
+  </div>
+
+  <!-- 特性说明 -->
+  <div class="org-features">
+    <div class="org-feature">
+      <div class="org-feature-icon">🎯</div>
+      <div class="org-feature-title">精准触达用户</div>
+      <div class="org-feature-desc">平台 2,400+ 活跃学员，均为有意愿提升自我的在职人士，转化率高</div>
+    </div>
+    <div class="org-feature">
+      <div class="org-feature-icon">📊</div>
+      <div class="org-feature-title">实时数据看板</div>
+      <div class="org-feature-desc">实时查看报名人数、课程浏览量、收入统计，数据驱动决策</div>
+    </div>
+    <div class="org-feature">
+      <div class="org-feature-icon">💰</div>
+      <div class="org-feature-title">灵活定价收益</div>
+      <div class="org-feature-desc">自主设定课程价格，平台抽成仅 8%，收益每月结算到账</div>
+    </div>
+  </div>
+
+  <!-- 分割线 -->
+  <div style="max-width:1100px;margin:0 auto 40px;padding:0 24px;"><hr style="border:none;border-top:1px solid var(--border);"></div>
+
+  <!-- 我的课程管理 -->
+  <div class="manage-section">
+    <div class="manage-header">
+      <div class="manage-title">我发布的课程</div>
+      <button class="btn-new-course" onclick="scrollToPublish()">+ 发布新课程</button>
+    </div>
+    <div class="manage-list" id="manage-list"></div>
+  </div>
+
+  <!-- 分割线 -->
+  <div style="max-width:1100px;margin:0 auto 0;padding:0 24px;"><hr style="border:none;border-top:1px solid var(--border);"></div>
+
+  <!-- 发布课程表单 -->
+  <div class="publish-section" id="publish-form">
+    <div class="publish-title">发布新<span>课程</span></div>
+
+    <div class="form-group">
+      <label class="form-label">课程名称 <span class="required">*</span></label>
+      <input class="form-input" id="f-title" type="text" placeholder="例：零基础吉他入门 · 8节速成班">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">课程类型 <span class="required">*</span></label>
+      <div class="cat-picker" id="cat-picker">
+        <button class="cat-pick-btn" data-v="skill" onclick="toggleCat(this)">💻 技能提升</button>
+        <button class="cat-pick-btn" data-v="sport" onclick="toggleCat(this)">🏃 运动健身</button>
+        <button class="cat-pick-btn" data-v="art" onclick="toggleCat(this)">🎨 艺术创作</button>
+        <button class="cat-pick-btn" data-v="social" onclick="toggleCat(this)">🍷 社交兴趣</button>
+        <button class="cat-pick-btn" data-v="finance" onclick="toggleCat(this)">📈 财商理财</button>
+        <button class="cat-pick-btn" data-v="lang" onclick="toggleCat(this)">🌍 外语口语</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">课程封面</label>
+      <input type="file" id="cover-file-input" accept="image/*" style="display:none;" onchange="handleCoverUpload(this)">
+      <div class="image-upload" id="cover-upload-area" onclick="document.getElementById('cover-file-input').click()">
+        <div class="image-upload-icon" id="cover-upload-icon">🖼️</div>
+        <div class="image-upload-text" id="cover-upload-text">点击上传封面图片（建议 16:9）</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">课程简介 <span class="required">*</span></label>
+      <textarea class="form-textarea" id="f-desc" placeholder="介绍课程内容、适合人群、学完能获得什么…" style="min-height:120px;"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">上课地点 <span class="required">*</span></label>
+        <input class="form-input" id="f-loc" type="text" placeholder="例：武昌区中南路XX大厦B栋">
+      </div>
+      <div class="form-group">
+        <label class="form-label">最大人数 <span class="required">*</span></label>
+        <input class="form-input" id="f-max" type="number" placeholder="例：20">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">课程价格（元） <span class="required">*</span></label>
+        <input class="form-input" id="f-price" type="number" placeholder="0 = 免费">
+      </div>
+      <div class="form-group">
+        <label class="form-label">联系方式</label>
+        <input class="form-input" id="f-contact" type="text" placeholder="微信号或手机号">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">课程时间安排</label>
+      <div class="schedule-builder" id="schedule-builder">
+        <div class="schedule-row">
+          <input class="form-input" type="date" placeholder="日期">
+          <input class="form-input" type="time" placeholder="开始">
+          <input class="form-input" type="time" placeholder="结束">
+          <button class="btn-del-schedule" onclick="delSchedule(this)">✕</button>
+        </div>
+      </div>
+      <button class="btn-add-schedule" onclick="addSchedule()">+ 添加上课时间</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">机构名称 <span class="required">*</span></label>
+      <input class="form-input" id="f-org" type="text" placeholder="你的工作室或机构名称">
+    </div>
+
+    <div class="review-notice">
+      <span class="review-notice-icon">🔍</span>
+      <div>课程发布后将进入<strong>平台审核</strong>，审核通过后才会公开展示。审核周期通常为 <strong>1-2个工作日</strong>，请填写真实详细的课程信息以加快审核。</div>
+    </div>
+
+    <button class="btn-publish" onclick="publishCourse()">🚀 提交审核并发布</button>
+  </div>
+</div>
+
+<!-- ===== 关于我们 ===== -->
+<div id="page-about" class="page">
+  <div class="sub-hero">
+    <div class="sub-hero-icon">🌙</div>
+    <h1>关于武汉夜校</h1>
+    <p>我们相信，下班后的时间属于你自己——用它去生长，是最好的投资</p>
+  </div>
+  <div class="back-bar"><button class="btn-back" onclick="history.back(),switchPage('home')">← 返回首页</button></div>
+  <div class="sub-content">
+
+    <div class="about-story">
+      <h2>🌱 我们的故事</h2>
+      <p>2025年秋天，三个在武汉打拼的年轻人意识到一件事：下班后的两个小时，正在被刷手机和无效焦虑悄悄吞噬。他们想的不是放松，而是找不到值得去的地方。</p>
+      <p>于是有了武汉夜校——一个专门为下班族设计的学习与生活平台。我们把吉他课、拳击课、理财课、红酒品鉴、即兴表演……这些散落在城市各处的夜间课程，汇聚到一起，让每个人都能轻松找到适合自己的那一件事。</p>
+      <p>我们不卖焦虑，不贩卖"学习改变命运"的宏大叙事。我们只是相信：当你真正在做一件喜欢的事，时间会过得很快，人会变得很好。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🎯</div>
+        <div class="about-card-title">精准匹配</div>
+        <div class="about-card-desc">根据你的时间、地址、兴趣，推荐真正适合你的课程，不浪费一分钟</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🏫</div>
+        <div class="about-card-title">优质机构</div>
+        <div class="about-card-desc">严格审核入驻机构资质，每门课程均有真实学员评价，放心报名</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">💛</div>
+        <div class="about-card-title">社区氛围</div>
+        <div class="about-card-desc">不止是上课，更是认识同城志同道合的人，一起对抗下班后的孤独</div>
+      </div>
+    </div>
+
+    <div class="about-story">
+      <h2>📊 我们的数据</h2>
+      <p>截至2026年3月，武汉夜校已在武汉三镇上线 <strong>186</strong> 门课程，累计服务 <strong>2,400+</strong> 学员，合作机构 <strong>64</strong> 家，覆盖武昌、洪山、江汉、硚口、江岸、汉阳等 <strong>18</strong> 个城区。</p>
+      <p>学员平均年龄 27.3 岁，60% 为职场 1-5 年的年轻人。最受欢迎的三大类别依次是：技能提升、运动健身、艺术创作。</p>
+    </div>
+
+    <div class="about-story" style="margin-bottom:16px;">
+      <h2>👥 核心团队</h2>
+    </div>
+    <div class="about-team">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#FF5C2B,#FF8C42);">⚡</div>
+        <div class="team-name">Nova</div>
+        <div class="team-role">联合创始人 · CEO</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0F3460,#1e5faa);">🌊</div>
+        <div class="team-name">Drift</div>
+        <div class="team-role">联合创始人 · COO</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#06D6A0,#059669);">🔮</div>
+        <div class="team-name">Arc</div>
+        <div class="team-role">联合创始人 · CTO</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#9333EA,#7E22CE);">✨</div>
+        <div class="team-name">Muse</div>
+        <div class="team-role">品牌运营总监</div>
+      </div>
+    </div>
+
+    <div class="about-contact">
+      <h3>📬 联系我们</h3>
+      <p>无论是媒体合作、投资咨询还是用户反馈，我们都期待听到你的声音</p>
+      <div class="about-contact-links">
+        <button class="contact-btn" onclick="window.location.href='mailto:hi@wuhanyexiao.com'">✉️ hi@wuhanyexiao.com</button>
+        <button class="contact-btn" onclick="showToast('微信公众号搜索：武汉夜校，获取最新课程推送')">📱 微信公众号</button>
+        <button class="contact-btn" onclick="showToast('微信客服：yexiao_wuhan，添加时请备注来意')">💬 微信客服</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 合作入驻 ===== -->
+<div id="page-partner" class="page">
+  <div class="sub-hero">
+    <div class="sub-hero-icon">🤝</div>
+    <h1>合作入驻</h1>
+    <p>加入武汉最大下班族学习平台，将你的课程触达真正有需求的用户</p>
+  </div>
+  <div class="back-bar"><button class="btn-back" onclick="switchPage('home')">← 返回首页</button></div>
+  <div class="sub-content">
+
+    <div class="about-story" style="margin-bottom:8px;">
+      <h2>🏷️ 我们欢迎哪些合作方</h2>
+    </div>
+    <div class="partner-types">
+      <div class="partner-type">
+        <div class="partner-type-icon">🏫</div>
+        <div class="partner-type-title">培训机构 / 工作室</div>
+        <div class="partner-type-desc">语言学校、舞蹈工作室、乐器培训、职场技能机构，只要有正规资质，欢迎入驻</div>
+      </div>
+      <div class="partner-type">
+        <div class="partner-type-icon">🧑‍🏫</div>
+        <div class="partner-type-title">独立教师 / 自由讲师</div>
+        <div class="partner-type-desc">有专业技能并希望开班授课的个人讲师，经平台审核认证后可独立开课</div>
+      </div>
+      <div class="partner-type">
+        <div class="partner-type-icon">🏟️</div>
+        <div class="partner-type-title">场地 / 活动主办方</div>
+        <div class="partner-type-desc">拥有合适空间的场地方，或希望举办社群活动、展览、沙龙的主办团队</div>
+      </div>
+    </div>
+
+    <div class="about-story">
+      <h2>🚀 入驻流程</h2>
+    </div>
+    <div class="partner-steps">
+      <div class="partner-step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>提交入驻申请</h3>
+          <p>填写下方表单，上传机构资质材料（营业执照 / 教师资质证书）。个人讲师需提供身份证及相关技能证明。</p>
+        </div>
+      </div>
+      <div class="partner-step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>平台审核（1-3个工作日）</h3>
+          <p>运营团队将对资质、教学内容进行评估，必要时进行视频面谈。审核结果将通过短信及邮件通知。</p>
+        </div>
+      </div>
+      <div class="partner-step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>签约并上架课程</h3>
+          <p>审核通过后签订合作协议，开通机构后台账号，即可发布课程、管理报名、查看数据。</p>
+        </div>
+      </div>
+      <div class="partner-step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>按月结算收益</h3>
+          <p>平台抽成 8%（行业最低），其余全额打款至绑定账户。每月1日自动结算上月收益，最快3个工作日到账。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="partner-form-box">
+      <h2>📝 提交入驻申请</h2>
+      <div class="partner-form-grid">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">机构/讲师名称 <span class="required">*</span></label>
+          <input class="form-input" id="p-name" type="text" placeholder="例：武汉数字技能工坊">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">联系人姓名 <span class="required">*</span></label>
+          <input class="form-input" id="p-contact" type="text" placeholder="姓名">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">联系电话 <span class="required">*</span></label>
+          <input class="form-input" id="p-phone" type="tel" placeholder="手机号">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">所在区域</label>
+          <select class="form-select" id="p-area">
+            <option value="">请选择</option>
+            <option>武昌区</option><option>洪山区</option><option>江汉区</option>
+            <option>硚口区</option><option>江岸区</option><option>汉阳区</option>
+            <option>东湖高新区（光谷）</option><option>其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:16px;">
+        <label class="form-label">课程类型</label>
+        <div class="cat-picker">
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="skill">💻 技能提升</button>
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="sport">🏃 运动健身</button>
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="art">🎨 艺术创作</button>
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="social">🍷 社交兴趣</button>
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="finance">📈 财商理财</button>
+          <button class="cat-pick-btn" onclick="toggleCat(this)" data-v="lang">🌍 外语口语</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">简单介绍你的课程或机构</label>
+        <textarea class="form-textarea" id="p-intro" placeholder="介绍一下你打算开设什么课程，适合哪类人群…" style="min-height:100px;"></textarea>
+      </div>
+      <button class="btn-publish" onclick="submitPartner()">🚀 提交申请</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 帮助中心 ===== -->
+<div id="page-help" class="page">
+  <div class="sub-hero">
+    <div class="sub-hero-icon">💡</div>
+    <h1>帮助中心</h1>
+    <p>遇到问题了？这里有常见问题解答，或者联系我们的客服</p>
+  </div>
+  <div class="back-bar"><button class="btn-back" onclick="switchPage('home')">← 返回首页</button></div>
+  <div class="sub-content">
+
+    <div class="help-search">
+      <input class="search-input" id="help-search-input" type="text" placeholder="搜索常见问题…" oninput="filterFaq()">
+      <button class="btn-search" onclick="filterFaq()">搜索</button>
+    </div>
+
+    <div id="faq-container">
+      <div class="faq-group" data-group="report">
+        <div class="faq-group-title">📝 报名与退款</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">如何报名一门课程？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">在首页浏览到感兴趣的课程后，点击"立即报名"按钮，系统将自动完成报名。部分课程需要支付费用，支持微信支付、支付宝等方式。报名成功后，你会收到短信确认，并可在"我的课程"中查看课程详情和上课提醒。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">报名后如何退款？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">课程开始前 <strong>72小时</strong> 内申请退款，可获全额退还；开课前24-72小时申请，退还 70%；开课前24小时内或开课后，不支持退款。免费课程无需退款流程，取消报名即可。如需申请，请前往"我的课程 → 该课程 → 申请退款"操作，客服将在1个工作日内处理。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">课程已满员怎么办？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">可以点击"收藏"将课程加入收藏夹，一旦有名额释放，系统将第一时间通过短信和站内通知提醒你。部分热门课程会在下一期开课前开放预报名，收藏后也可及时获知。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">报名了却无法参加，可以转让给他人吗？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">支持课程名额转让。请在"我的课程"中找到该课程，点击"转让名额"，输入对方手机号即可完成转让。转让后，原报名人名额自动释放，对方将收到确认短信。每个名额仅可转让一次。</div>
+        </div>
+      </div>
+
+      <div class="faq-group" data-group="account">
+        <div class="faq-group-title">👤 账号与安全</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">忘记密码怎么找回？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">在登录页点击"忘记密码"，输入注册时使用的手机号，系统将发送验证码短信。验证成功后即可设置新密码。如手机号已更换或无法接收短信，请联系客服（hi@wuhanyexiao.com）提供身份验证信息进行人工处理。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">如何修改个人信息？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">登录后，点击右上角头像进入"个人中心"，可修改昵称、头像、绑定手机号、绑定邮箱等信息。手机号更换需验证原手机号后才可操作。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">如何注销账号？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">在"个人中心 → 账号安全 → 注销账号"中提交注销申请。注销前请确认：所有未使用的课程费用已退款，未完成的课程将无法继续。账号注销后 30 天内可撤销，30 天后数据将永久删除，无法恢复。</div>
+        </div>
+      </div>
+
+      <div class="faq-group" data-group="org">
+        <div class="faq-group-title">🏫 机构与开课</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">个人也可以在平台开课吗？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">可以。具有专业技能的个人讲师（如持有相关资质证书、有丰富教学经验）均可申请入驻。申请时需上传身份证及技能证明材料，审核周期约 1-3 个工作日。详情请查看"合作入驻"页面。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">平台抽成是多少？收益如何结算？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">平台服务费为课程实收金额的 <strong>8%</strong>，这在同类平台中属于最低水平。收益每月 1 日自动结算上月所有已完成课程的费用，扣除平台服务费后打款至机构绑定的银行账户，一般 1-3 个工作日到账。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">课程发布后多久可以上线？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">课程提交后，平台运营团队会在 <strong>24小时内</strong> 完成内容审核。审核通过后立即上线展示。如被驳回，系统会注明修改意见，重新提交后可加急审核（4小时内）。</div>
+        </div>
+      </div>
+
+      <div class="faq-group" data-group="pay">
+        <div class="faq-group-title">💳 支付与发票</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">支持哪些支付方式？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">目前支持微信支付、支付宝、银联云闪付三种方式。暂不支持信用卡直接支付，但可通过绑定银行卡的支付宝/微信完成支付。</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">可以开具发票吗？<span class="faq-arrow">▼</span></div>
+          <div class="faq-a">支持开具电子增值税普通发票。在"我的课程 → 该订单 → 申请发票"中填写抬头信息，发票将发送至你的注册邮箱，一般 3 个工作日内处理。如需增值税专用发票，请联系客服单独申请。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-contact-bar" style="margin-top:40px;">
+      <div>
+        <h3>还是找不到答案？</h3>
+        <p>工作日 9:00-21:00，我们的客服随时在线解答你的问题</p>
+      </div>
+      <div class="help-contact-btns">
+        <button class="btn-help-contact btn-help-wechat" onclick="showToast('微信客服：yexiao_wuhan，添加时请备注来意')">💬 微信客服</button>
+        <button class="btn-help-contact btn-help-email" onclick="window.location.href='mailto:hi@wuhanyexiao.com'">✉️ 发邮件</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 用户协议 ===== -->
+<div id="page-terms" class="page">
+  <div class="sub-hero">
+    <div class="sub-hero-icon">📋</div>
+    <h1>用户服务协议</h1>
+    <p>请仔细阅读以下协议，使用武汉夜校即代表你同意本协议的所有条款</p>
+  </div>
+  <div class="back-bar"><button class="btn-back" onclick="switchPage('home')">← 返回首页</button></div>
+  <div class="sub-content">
+    <div class="legal-toc">
+      <h3>📑 目录</h3>
+      <a onclick="document.getElementById('terms-1').scrollIntoView({behavior:'smooth'})">1. 协议接受与适用范围</a>
+      <a onclick="document.getElementById('terms-2').scrollIntoView({behavior:'smooth'})">2. 账号注册与使用</a>
+      <a onclick="document.getElementById('terms-3').scrollIntoView({behavior:'smooth'})">3. 课程服务与报名</a>
+      <a onclick="document.getElementById('terms-4').scrollIntoView({behavior:'smooth'})">4. 退款与取消政策</a>
+      <a onclick="document.getElementById('terms-5').scrollIntoView({behavior:'smooth'})">5. 用户行为规范</a>
+      <a onclick="document.getElementById('terms-6').scrollIntoView({behavior:'smooth'})">6. 知识产权</a>
+      <a onclick="document.getElementById('terms-7').scrollIntoView({behavior:'smooth'})">7. 免责声明</a>
+      <a onclick="document.getElementById('terms-8').scrollIntoView({behavior:'smooth'})">8. 协议变更</a>
+    </div>
+    <div class="legal-doc">
+      <div class="legal-meta">版本：v1.2 &nbsp;·&nbsp; 发布日期：2026年1月1日 &nbsp;·&nbsp; 生效日期：2026年1月1日</div>
+
+      <h2 id="terms-1">1. 协议接受与适用范围</h2>
+      <p>本协议（以下简称"本协议"）是您（以下简称"用户"）与武汉夜校平台（以下简称"平台"或"我们"）之间关于使用武汉夜校相关服务的法律协议。武汉夜校的运营主体为武汉夜校科技有限公司（鄂ICP备XXXXXXXX号）。</p>
+      <p>用户在注册、登录或使用武汉夜校平台提供的任何服务时，即视为已阅读、理解并同意遵守本协议的所有条款。如不同意本协议，请停止使用平台服务。</p>
+
+      <h2 id="terms-2">2. 账号注册与使用</h2>
+      <ul>
+        <li>用户须年满 16 周岁方可注册并独立使用平台。</li>
+        <li>注册时需提供真实、准确的个人信息，不得使用他人身份信息注册。</li>
+        <li>用户应妥善保管账号及密码，因账号泄露导致的损失由用户自行承担。</li>
+        <li>每位用户仅可注册一个账号，不得将账号转让、出借或出售给他人。</li>
+        <li>发现账号被盗用，应立即通知平台客服进行处理。</li>
+      </ul>
+
+      <h2 id="terms-3">3. 课程服务与报名</h2>
+      <p>平台提供课程信息展示、在线报名、订单管理等服务。课程由第三方机构或讲师提供，平台对课程内容的真实性、合法性负有合理审查义务，但不对课程效果做出明示或暗示的保证。</p>
+      <ul>
+        <li>报名前请仔细阅读课程介绍、时间安排及退款政策。</li>
+        <li>付费报名成功后，订单信息将发送至注册手机号及邮箱。</li>
+        <li>课程容量有限，报名后请按时参加，无故缺席不退款。</li>
+        <li>平台保留对违规课程下架、对违规用户封号的权利。</li>
+      </ul>
+
+      <h2 id="terms-4">4. 退款与取消政策</h2>
+      <p>退款政策根据距开课时间不同，具体如下：</p>
+      <ul>
+        <li><strong>开课前 72 小时以上</strong>：全额退款，退款将在 3-5 个工作日内原路返回。</li>
+        <li><strong>开课前 24-72 小时</strong>：退还已付金额的 70%。</li>
+        <li><strong>开课前 24 小时内</strong>：不予退款，但可申请名额转让。</li>
+        <li><strong>课程开始后</strong>：不支持退款。若课程因机构原因取消，平台将全额退款并赔偿等额积分。</li>
+      </ul>
+      <p>免费课程取消报名不涉及退款，但请提前告知，以便释放名额给其他用户。</p>
+
+      <h2 id="terms-5">5. 用户行为规范</h2>
+      <p>用户在使用平台时，不得从事以下行为：</p>
+      <ul>
+        <li>发布虚假、误导性的课程评价或信息。</li>
+        <li>冒充他人身份或伪造资质信息报名或开课。</li>
+        <li>利用平台从事欺诈、传销、非法集资等活动。</li>
+        <li>恶意刷单、虚假报名或干扰平台正常运营。</li>
+        <li>抓取、爬取平台数据用于商业目的。</li>
+      </ul>
+      <p>违反上述规范的用户，平台有权暂停或终止其账号，并保留追究法律责任的权利。</p>
+
+      <h2 id="terms-6">6. 知识产权</h2>
+      <p>平台上展示的所有内容（包括但不限于文字、图片、界面设计、Logo、代码等）的知识产权归平台或相关权利人所有。未经授权，不得复制、修改、传播或用于商业用途。</p>
+      <p>用户发布的评价、内容等，用户保留其著作权，但授予平台免费、非独家、全球范围内的使用权。</p>
+
+      <h2 id="terms-7">7. 免责声明</h2>
+      <p>平台对以下情形不承担责任：因不可抗力（如自然灾害、政府行为、网络故障等）导致的服务中断；用户因自身原因（如网络问题、设备问题）无法正常使用服务；第三方机构课程质量问题（但平台将尽力协助用户维权）。</p>
+
+      <h2 id="terms-8">8. 协议变更</h2>
+      <p>平台有权在必要时修改本协议，修改后的协议将在平台公示 7 日后生效。如用户在协议修改生效后继续使用平台服务，则视为接受修改后的协议。如不同意修改内容，用户可注销账号。</p>
+      <p>如有任何疑问，请联系：hi@wuhanyexiao.com</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 隐私政策 ===== -->
+<div id="page-privacy" class="page">
+  <div class="sub-hero">
+    <div class="sub-hero-icon">🔒</div>
+    <h1>隐私政策</h1>
+    <p>我们认真对待你的隐私，承诺透明、合规地使用你的个人信息</p>
+  </div>
+  <div class="back-bar"><button class="btn-back" onclick="switchPage('home')">← 返回首页</button></div>
+  <div class="sub-content">
+    <div class="legal-toc">
+      <h3>📑 目录</h3>
+      <a onclick="document.getElementById('priv-1').scrollIntoView({behavior:'smooth'})">1. 我们收集哪些信息</a>
+      <a onclick="document.getElementById('priv-2').scrollIntoView({behavior:'smooth'})">2. 如何使用这些信息</a>
+      <a onclick="document.getElementById('priv-3').scrollIntoView({behavior:'smooth'})">3. 信息的共享与披露</a>
+      <a onclick="document.getElementById('priv-4').scrollIntoView({behavior:'smooth'})">4. Cookie 与追踪技术</a>
+      <a onclick="document.getElementById('priv-5').scrollIntoView({behavior:'smooth'})">5. 信息安全</a>
+      <a onclick="document.getElementById('priv-6').scrollIntoView({behavior:'smooth'})">6. 你的权利</a>
+      <a onclick="document.getElementById('priv-7').scrollIntoView({behavior:'smooth'})">7. 未成年人保护</a>
+      <a onclick="document.getElementById('priv-8').scrollIntoView({behavior:'smooth'})">8. 联系我们</a>
+    </div>
+    <div class="legal-doc">
+      <div class="legal-meta">版本：v1.2 &nbsp;·&nbsp; 发布日期：2026年1月1日 &nbsp;·&nbsp; 生效日期：2026年1月1日</div>
+
+      <h2 id="priv-1">1. 我们收集哪些信息</h2>
+      <p>在你使用武汉夜校服务的过程中，我们可能收集以下信息：</p>
+      <ul>
+        <li><strong>账号信息</strong>：注册时提供的手机号、昵称、头像。</li>
+        <li><strong>交易信息</strong>：报名记录、支付信息（脱敏存储）、退款记录。</li>
+        <li><strong>使用数据</strong>：浏览记录、搜索关键词、点击行为，用于优化推荐算法。</li>
+        <li><strong>设备信息</strong>：设备型号、操作系统版本、IP地址，用于安全风控和故障排查。</li>
+        <li><strong>位置信息</strong>：在你授权的前提下，获取大致位置以推荐附近课程。</li>
+      </ul>
+      <p>我们遵循最小化收集原则，仅收集提供服务所必需的信息。</p>
+
+      <h2 id="priv-2">2. 如何使用这些信息</h2>
+      <p>收集的信息将用于以下目的：</p>
+      <ul>
+        <li>提供、维护和改进平台服务；</li>
+        <li>处理报名、支付和退款等事务；</li>
+        <li>向你推送课程推荐、开课提醒等通知（可在设置中关闭）；</li>
+        <li>进行数据分析以改善用户体验（使用脱敏数据）；</li>
+        <li>遵守法律法规的相关要求。</li>
+      </ul>
+      <p>我们不会将你的个人信息用于上述目的之外的其他用途，除非提前获得你的明确同意。</p>
+
+      <h2 id="priv-3">3. 信息的共享与披露</h2>
+      <p>我们不会向无关第三方出售你的个人信息。以下情形除外：</p>
+      <ul>
+        <li><strong>课程机构</strong>：当你完成报名后，平台会将你的姓名和联系方式提供给课程机构，用于课程安排。</li>
+        <li><strong>支付服务商</strong>：支付过程中涉及微信支付、支付宝等第三方平台，相关数据适用各自的隐私政策。</li>
+        <li><strong>法律要求</strong>：依据法律法规，或政府机关依法要求时，可能披露必要信息。</li>
+        <li><strong>业务转移</strong>：若公司发生合并、收购等重大变化，用户信息可能随业务一并转移，届时将提前通知。</li>
+      </ul>
+
+      <h2 id="priv-4">4. Cookie 与追踪技术</h2>
+      <p>我们使用 Cookie 及类似技术来：保持你的登录状态、记住你的偏好设置、分析平台使用情况。你可以通过浏览器设置拒绝 Cookie，但这可能影响部分功能的正常使用。</p>
+      <p>我们不使用跨站追踪技术，也不在平台外追踪你的浏览行为。</p>
+
+      <h2 id="priv-5">5. 信息安全</h2>
+      <p>我们采取以下措施保护你的信息安全：</p>
+      <ul>
+        <li>HTTPS 加密传输所有数据；</li>
+        <li>密码采用不可逆加密存储，平台员工无法查看明文密码；</li>
+        <li>定期进行安全审计和漏洞扫描；</li>
+        <li>严格的内部数据访问权限控制。</li>
+      </ul>
+      <p>尽管我们尽力保护你的信息，但互联网传输无法做到绝对安全。如发生数据泄露事件，我们将在 72 小时内通过站内通知和短信告知受影响用户。</p>
+
+      <h2 id="priv-6">6. 你的权利</h2>
+      <p>根据《个人信息保护法》，你对自己的个人信息享有以下权利：</p>
+      <ul>
+        <li><strong>查阅权</strong>：随时查看平台存储的你的个人信息。</li>
+        <li><strong>更正权</strong>：发现信息有误时，有权申请更正。</li>
+        <li><strong>删除权</strong>：在特定情况下（如注销账号），有权要求删除你的个人信息。</li>
+        <li><strong>可携权</strong>：有权获取你的数据副本，用于迁移至其他服务。</li>
+        <li><strong>拒绝权</strong>：有权拒绝接收营销类推送通知。</li>
+      </ul>
+      <p>如需行使上述权利，请联系 privacy@wuhanyexiao.com，我们将在 15 个工作日内响应。</p>
+
+      <h2 id="priv-7">7. 未成年人保护</h2>
+      <p>平台面向 16 周岁以上用户。如发现未成年人在未经监护人同意的情况下注册，监护人可联系客服处理账号及数据删除事宜。</p>
+
+      <h2 id="priv-8">8. 联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+      <ul>
+        <li>隐私保护专线邮箱：privacy@wuhanyexiao.com</li>
+        <li>通讯地址：武汉市洪山区光谷创业街8号 武汉夜校科技有限公司</li>
+      </ul>
+      <p>本政策如有更新，我们将在平台首页显著位置公示，并通过短信或站内消息通知注册用户。</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== 社区页面 ===== -->
+<div id="page-social" class="page">
+  <div class="social-top">
+    <div class="social-filters" id="social-filters">
+      <button class="social-filter-btn active" onclick="filterPosts(this,'all')">全部</button>
+      <button class="social-filter-btn" onclick="filterPosts(this,'skill')">💻 技能提升</button>
+      <button class="social-filter-btn" onclick="filterPosts(this,'sport')">🏃 运动健身</button>
+      <button class="social-filter-btn" onclick="filterPosts(this,'art')">🎨 艺术创作</button>
+      <button class="social-filter-btn" onclick="filterPosts(this,'social')">🍷 社交兴趣</button>
+      <button class="social-filter-btn" onclick="filterPosts(this,'finance')">📈 财商理财</button>
+    </div>
+    <button class="btn-new-post" onclick="openNewPostModal()">✏️ 发布心得</button>
+  </div>
+  <div class="social-main">
+    <div class="social-grid" id="social-grid"></div>
+  </div>
+</div>
+
+<!-- ===== 个人主页 ===== -->
+<div id="page-profile" class="page">
+  <div class="profile-hero">
+    <div class="profile-user-info" style="max-width:860px;margin:0 auto;">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar-display">张</div>
+      </div>
+      <div class="profile-info-right">
+        <div class="profile-name" id="profile-name-display">张潇童</div>
+        <div class="profile-bio" id="profile-bio-display">🌙 武汉夜校学员 · 热爱学习，享受每个下班后的美好时光</div>
+        <div class="profile-stats-row">
+          <div class="profile-stat"><div class="profile-stat-num" id="profile-moments-count">0</div><div class="profile-stat-label">动态</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">5</div><div class="profile-stat-label">已报课程</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">128</div><div class="profile-stat-label">获赞</div></div>
+        </div>
+      </div>
+      <div class="profile-actions-row">
+        <button class="btn-edit-profile" onclick="openEditProfile()">编辑资料</button>
+        <button class="btn-new-moment" onclick="openNewPostModal(true)">+ 发布动态</button>
+      </div>
+    </div>
+  </div>
+  <div class="profile-content">
+    <div class="profile-tabs">
+      <button class="profile-tab active" onclick="switchProfileTab(this,'moments-list')">动态</button>
+      <button class="profile-tab" onclick="switchProfileTab(this,'moments-grid')">图片墙</button>
+      <button class="profile-tab" onclick="switchProfileTab(this,'profile-enrolled')">已报课程</button>
+    </div>
+
+    <!-- 动态列表 -->
+    <div id="moments-list" class="moments-feed"></div>
+
+    <!-- 图片墙 -->
+    <div id="moments-grid" class="moments-grid" style="display:none;"></div>
+
+    <!-- 已报课程 -->
+    <div id="profile-enrolled" class="enrolled-list" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===== 学员列表弹窗 ===== -->
+<div class="modal-overlay" id="student-modal-overlay" onclick="closeStudentModal(event)">
+  <div class="modal student-modal" id="student-modal">
+    <div class="student-modal-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div class="student-modal-title" id="student-modal-course-title">课程名称</div>
+          <div class="student-modal-meta" id="student-modal-meta">加载中…</div>
+        </div>
+        <button class="modal-close" style="position:static;background:var(--bg);color:var(--text-muted);" onclick="closeStudentModalDirect()">✕</button>
+      </div>
+    </div>
+    <div class="student-search">
+      <input class="search-input" id="student-search-input" type="text" placeholder="搜索学员姓名或手机号…" oninput="filterStudents()" style="width:100%;margin-bottom:8px;">
+    </div>
+    <div class="student-list" id="student-list-body"></div>
+    <div class="student-export">
+      <span class="student-total" id="student-total-text">共 0 位学员</span>
+      <button class="btn-export" onclick="exportStudents()">📥 导出名单</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 发布动态弹窗 ===== -->
+<div class="modal-overlay" id="new-post-modal-overlay" onclick="closeNewPostModal(event)">
+  <div class="modal new-post-modal" id="new-post-modal">
+    <div class="new-post-modal-header">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="new-post-modal-title">✏️ 发布动态</div>
+        <button class="modal-close" style="position:static;background:var(--bg);color:var(--text-muted);" onclick="closeNewPostModalDirect()">✕</button>
+      </div>
+    </div>
+    <div class="new-post-body">
+      <div class="post-type-pick">
+        <div class="post-type-btn selected" id="post-type-photo" onclick="selectPostType('photo')">
+          <div class="post-type-btn-icon">🖼️</div>
+          <div class="post-type-btn-label">图片</div>
+        </div>
+        <div class="post-type-btn" id="post-type-video" onclick="selectPostType('video')">
+          <div class="post-type-btn-icon">🎬</div>
+          <div class="post-type-btn-label">视频</div>
+        </div>
+        <div class="post-type-btn" id="post-type-live" onclick="selectPostType('live')">
+          <div class="post-type-btn-icon">🔴</div>
+          <div class="post-type-btn-label">实况</div>
+        </div>
+        <div class="post-type-btn" id="post-type-text" onclick="selectPostType('text')">
+          <div class="post-type-btn-icon">📝</div>
+          <div class="post-type-btn-label">纯文字</div>
+        </div>
+      </div>
+
+      <div class="form-group" id="post-media-group">
+        <input type="file" id="post-file-input" accept="image/*,video/*" style="display:none;" onchange="handlePostMediaUpload(this)">
+        <div class="image-upload" id="post-upload-area" onclick="document.getElementById('post-file-input').click()" style="height:130px;">
+          <div class="image-upload-icon" id="post-upload-icon">🖼️</div>
+          <div class="image-upload-text" id="post-upload-text">点击上传图片</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">标题</label>
+        <input class="form-input" id="new-post-title" type="text" placeholder="给这次分享起个标题吧…" maxlength="50">
+      </div>
+      <div class="form-group">
+        <label class="form-label">内容</label>
+        <textarea class="form-textarea" id="new-post-content" placeholder="分享一下你的上课心得、学习收获…" style="min-height:90px;" maxlength="500"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">关联课程（可选）</label>
+        <select class="form-select" id="new-post-course">
+          <option value="">不关联课程</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">话题标签</label>
+        <div class="cat-picker" id="post-tag-picker">
+          <button class="cat-pick-btn" data-v="skill" onclick="toggleCat(this)">💻 技能提升</button>
+          <button class="cat-pick-btn" data-v="sport" onclick="toggleCat(this)">🏃 运动健身</button>
+          <button class="cat-pick-btn" data-v="art" onclick="toggleCat(this)">🎨 艺术创作</button>
+          <button class="cat-pick-btn" data-v="social" onclick="toggleCat(this)">🍷 社交兴趣</button>
+          <button class="cat-pick-btn" data-v="finance" onclick="toggleCat(this)">📈 财商理财</button>
+        </div>
+      </div>
+    </div>
+    <div class="new-post-footer">
+      <button style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--border);font-size:14px;color:var(--text-muted);background:#fff;cursor:pointer;" onclick="closeNewPostModalDirect()">取消</button>
+      <button class="btn-publish" style="width:auto;padding:10px 28px;margin:0;font-size:14px;" onclick="submitNewPost()">发布</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 帖子详情弹窗 ===== -->
+<div class="modal-overlay" id="post-detail-overlay" onclick="closePostDetail(event)">
+  <div class="modal post-detail-modal" id="post-detail-modal">
+    <div class="post-detail-img" id="post-detail-img-area"></div>
+    <button class="modal-close" onclick="closePostDetailDirect()">✕</button>
+    <div class="post-detail-body">
+      <div class="post-detail-meta">
+        <div class="post-detail-author-avatar" id="post-detail-avatar"></div>
+        <div class="post-detail-author-info">
+          <div class="post-detail-author-name" id="post-detail-author"></div>
+          <div class="post-detail-time" id="post-detail-time"></div>
+        </div>
+      </div>
+      <div class="post-detail-title" id="post-detail-title"></div>
+      <div class="post-detail-content" id="post-detail-content"></div>
+      <div id="post-detail-course-wrap"></div>
+      <div class="post-detail-actions">
+        <button class="post-detail-action" id="post-detail-like-btn" onclick="togglePostDetailLike()">
+          <span id="post-detail-like-icon">🤍</span>
+          <span id="post-detail-like-count">0</span> 点赞
+        </button>
+        <button class="post-detail-action" onclick="focusComment()">
+          💬 <span id="post-detail-comment-count">0</span> 评论
+        </button>
+        <button class="post-detail-action" onclick="showToast('🔗 链接已复制！')">
+          🔗 分享
+        </button>
+      </div>
+      <div class="comments-section">
+        <div class="comments-title" id="comments-title">评论 (0)</div>
+        <div id="comments-list"></div>
+        <div class="comment-input-row">
+          <input class="comment-input" id="comment-input" type="text" placeholder="说点什么…" maxlength="200">
+          <button class="btn-comment-send" onclick="sendComment()">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 编辑个人资料弹窗 ===== -->
+<div class="modal-overlay" id="edit-profile-overlay" onclick="closeEditProfile(event)">
+  <div class="modal" style="max-width:460px;">
+    <div style="padding:24px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:18px;font-weight:800;">编辑个人资料</div>
+      <button class="modal-close" style="position:static;background:var(--bg);color:var(--text-muted);" onclick="closeEditProfileDirect()">✕</button>
+    </div>
+    <div style="padding:20px 28px 24px;">
+      <div class="form-group">
+        <label class="form-label">昵称</label>
+        <input class="form-input" id="edit-profile-name" type="text" placeholder="你的昵称" maxlength="20">
+      </div>
+      <div class="form-group">
+        <label class="form-label">个人简介</label>
+        <textarea class="form-textarea" id="edit-profile-bio" placeholder="介绍一下自己…" style="min-height:80px;" maxlength="100"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button style="padding:10px 20px;border-radius:10px;border:1.5px solid var(--border);font-size:14px;color:var(--text-muted);background:#fff;cursor:pointer;" onclick="closeEditProfileDirect()">取消</button>
+        <button class="btn-publish" style="width:auto;padding:10px 28px;margin:0;font-size:14px;" onclick="saveProfile()">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div class="modal-header-bg"></div>
+        <div class="modal-header-emoji" id="modal-emoji">🎵</div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modal-tags"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-org" id="modal-org"></div>
+        <div class="modal-info-grid" id="modal-info-grid"></div>
+        <div class="modal-section-title">课程介绍</div>
+        <div class="modal-desc" id="modal-desc"></div>
+        <div class="modal-section-title">课程安排</div>
+        <div class="modal-schedule" id="modal-schedule"></div>
+      </div>
+      <div class="modal-footer">
+        <div>
+          <div class="modal-price" id="modal-price"></div>
+        </div>
+        <button class="btn-enroll-big" id="modal-enroll-btn" onclick="enrollFromModal()">立即报名</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast 提示 ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== 登录/注册弹窗 ===== -->
+<div class="auth-modal-overlay" id="auth-modal-overlay" onclick="closeAuthModal(event)">
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuthDirect()">✕</button>
+    <div class="auth-logo">🌙</div>
+    <div class="auth-title">武汉夜校</div>
+    <div class="auth-sub" id="auth-sub">登录后探索专属课程</div>
+
+    <!-- 登录/注册切换 -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">登录</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">注册</button>
+    </div>
+
+    <!-- 登录表单 -->
+    <div class="auth-form" id="auth-login-form">
+      <input class="auth-input" id="login-phone" type="tel" placeholder="手机号 / 邮箱" maxlength="50">
+      <input class="auth-input" id="login-password" type="password" placeholder="密码" maxlength="30">
+      <div style="text-align:right;margin-top:-6px;"><a style="font-size:13px;color:var(--primary);cursor:pointer;" onclick="showToast('📧 重置链接已发到你的邮箱')">忘记密码？</a></div>
+      <button class="btn-auth-submit" onclick="doLogin()">登录</button>
+      <div class="auth-divider">或者</div>
+      <div class="auth-third">
+        <button class="btn-third" onclick="showToast('📱 微信一键登录')">📱 微信登录</button>
+        <button class="btn-third" onclick="showToast('🔗 QQ一键登录')">🔗 QQ登录</button>
+      </div>
+    </div>
+
+    <!-- 注册表单 -->
+    <div class="auth-form" id="auth-register-form" style="display:none;">
+      <input class="auth-input" id="reg-name" type="text" placeholder="昵称" maxlength="20">
+      <input class="auth-input" id="reg-phone" type="tel" placeholder="手机号" maxlength="11">
+      <div style="display:flex;gap:10px;">
+        <input class="auth-input" id="reg-code" type="text" placeholder="验证码" maxlength="6" style="flex:1;">
+        <button id="btn-send-code" style="flex-shrink:0;padding:0 16px;border-radius:12px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;" onclick="sendCode()">获取验证码</button>
+      </div>
+      <input class="auth-input" id="reg-password" type="password" placeholder="设置密码（6-20位）" maxlength="20">
+      <button class="btn-auth-submit" onclick="doRegister()">立即注册</button>
+    </div>
+
+    <div class="auth-footer" id="auth-footer">
+      还没有账号？<a onclick="switchAuthTab('register')">免费注册</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 底部 ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="17" r="17" fill="#1A1A2E"/>
+            <path d="M22 10.5C18.41 10.5 15.5 13.41 15.5 17C15.5 20.59 18.41 23.5 22 23.5C22.74 23.5 23.45 23.38 24.11 23.16C22.63 24.62 20.62 25.5 18.4 25.5C13.99 25.5 10.4 21.91 10.4 17.5C10.4 13.09 13.99 9.5 18.4 9.5C20.62 9.5 22.63 10.38 24.11 11.84C23.45 11.62 22.74 11.5 22 10.5Z" fill="#FFD166"/>
+            <circle cx="24.5" cy="14" r="1.2" fill="#FF5C2B"/>
+            <circle cx="27" cy="19" r="0.8" fill="#FFD166" opacity="0.7"/>
+            <circle cx="22.5" cy="22.5" r="0.6" fill="#fff" opacity="0.5"/>
+          </svg>
+          武汉<span class="accent">夜校</span>
+        </div>
+        <div class="footer-tagline">下班后遇见更好的自己<br>武汉市 · 每天 18:00 更新</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>产品</h4>
+          <a onclick="switchPage('home')">发现课程</a>
+          <a onclick="switchPage('social')">夜校社区</a>
+          <a onclick="switchPage('my')">我的课程</a>
+          <a onclick="switchPage('org')">组织入驻</a>
+        </div>
+        <div class="footer-col">
+          <h4>公司</h4>
+          <a onclick="switchPage('about')">关于我们</a>
+          <a onclick="switchPage('partner')">合作入驻</a>
+          <a onclick="switchPage('help')">帮助中心</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系我们</h4>
+          <a href="mailto:hi@wuhanyexiao.com">✉️ hi@wuhanyexiao.com</a>
+          <a onclick="showToast('微信客服：yexiao_wuhan，添加时请备注来意')">💬 微信客服</a>
+          <a onclick="showToast('微信公众号搜索：武汉夜校，获取最新课程推送')">📱 公众号：武汉夜校</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 武汉夜校 · All rights reserved · 鄂ICP备XXXXXXXX号</span>
+      <span>
+        <a onclick="switchPage('terms')">用户协议</a> &nbsp;·&nbsp;
+        <a onclick="switchPage('privacy')">隐私政策</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== 数据 =====
+const COURSES = [
+  { id:1, emoji:'💻', title:'Python自动化办公 · 职场效率提升班', org:'武汉数字技能工坊', cat:'skill', price:599, oldPrice:799, loc:'武昌区中南路', time:'周二/四 19:30-21:00', capacity:20, enrolled:17, sessions:8, rating:4.9, reviews:42, hot:true, status:'open', desc:'专为职场人设计的Python入门课，从0开始学会用代码自动化处理Excel、批量发邮件、数据分析，每周2次课，共8节，学完立刻可用。适合完全零基础的上班族。', schedule:[{date:'04/01 周二',time:'19:30-21:00'},{date:'04/03 周四',time:'19:30-21:00'},{date:'04/08 周二',time:'19:30-21:00'},{date:'04/10 周四',time:'19:30-21:00'}] },
+  { id:2, emoji:'🥊', title:'拳击塑形 · 8周燃脂计划', org:'FightClub武汉江汉店', cat:'sport', price:480, loc:'江汉区万松园路', time:'周一/三/五 20:00-21:00', capacity:15, enrolled:12, sessions:24, rating:5.0, reviews:28, hot:true, status:'open', desc:'专业拳击教练带队，结合有氧训练和力量训练，8周燃烧脂肪同时塑造身材。不需要任何拳击基础，纯为爱美、想减肥的下班族设计。', schedule:[{date:'04/01 周一',time:'20:00-21:00'},{date:'04/03 周三',time:'20:00-21:00'},{date:'04/05 周五',time:'20:00-21:00'}] },
+  { id:3, emoji:'🎸', title:'吉他零基础速成 · 一个月学会10首歌', org:'巷口音乐工作室', cat:'art', price:380, loc:'洪山区光谷广场', time:'周六 14:00-16:00', capacity:12, enrolled:10, sessions:4, rating:4.8, reviews:56, hot:false, status:'open', desc:'从拿起吉他到弹唱自如，四节周末课系统讲解和弦、扒谱技巧，课程结束时能独立弹唱《成都》《海阔天空》等10首流行歌曲。', schedule:[{date:'04/06 周六',time:'14:00-16:00'},{date:'04/13 周六',time:'14:00-16:00'},{date:'04/20 周六',time:'14:00-16:00'},{date:'04/27 周六',time:'14:00-16:00'}] },
+  { id:4, emoji:'🍷', title:'红酒品鉴入门 · 优雅的社交资本', org:'醒酒器俱乐部', cat:'social', price:299, loc:'武汉天地A区', time:'周五 19:30-21:30', capacity:16, enrolled:9, sessions:1, rating:4.7, reviews:31, hot:false, status:'open', desc:'资深侍酒师带你了解新世界/旧世界葡萄酒，品鉴6款精选红酒，掌握餐桌礼仪与选酒技巧。每场活动配精美小食，是绝佳的社交场合。', schedule:[{date:'04/04 周五',time:'19:30-21:30'}] },
+  { id:5, emoji:'🧘', title:'瑜伽 · 睡前解压修复课', org:'内观瑜伽武汉中心', cat:'sport', price:0, loc:'江岸区解放大道', time:'周三/日 21:00-22:00', capacity:20, enrolled:20, sessions:12, rating:4.9, reviews:74, hot:true, status:'full', desc:'专门针对久坐办公族设计的睡前修复瑜伽，每节课45分钟，帮助放松颈肩腰背、缓解焦虑，提高睡眠质量。线上+线下同步。', schedule:[{date:'04/02 周三',time:'21:00-22:00'},{date:'04/06 周日',time:'21:00-22:00'}] },
+  { id:6, emoji:'📈', title:'个人理财规划 · 从月光族到月有余粮', org:'武汉财商学院', cat:'finance', price:199, loc:'硚口区解放大道', time:'周六 10:00-12:00', capacity:30, enrolled:22, sessions:4, rating:4.6, reviews:19, hot:false, status:'open', desc:'4节课系统讲解预算管理、基金入门、保险规划、副业思维。帮你建立正确的金钱观，制定专属理财计划。适合月收入3000-20000元的普通上班族。', schedule:[{date:'04/05 周六',time:'10:00-12:00'},{date:'04/12 周六',time:'10:00-12:00'},{date:'04/19 周六',time:'10:00-12:00'},{date:'04/26 周六',time:'10:00-12:00'}] },
+  { id:7, emoji:'🇯🇵', title:'日语N3突破 · 职场/追剧双修', org:'樱花日语武汉校区', cat:'lang', price:1200, loc:'洪山区鲁磨路', time:'周二/四 19:00-20:30', capacity:10, enrolled:8, sessions:20, rating:4.8, reviews:38, hot:false, status:'open', desc:'20节系统课程覆盖N3全部语法、单词和阅读题型，课后提供真题练习和一对一答疑。已有N5/N4基础学员专属班，强化冲刺效率翻倍。', schedule:[{date:'04/01 周二',time:'19:00-20:30'},{date:'04/03 周四',time:'19:00-20:30'}] },
+  { id:8, emoji:'🎭', title:'即兴表演 · 重拾失去的表达力', org:'武汉即兴剧团', cat:'social', price:238, loc:'江汉区武汉天地', time:'周六 15:00-17:30', capacity:14, enrolled:11, sessions:6, rating:5.0, reviews:22, hot:true, status:'open', desc:'不需要任何表演基础，通过即兴游戏和练习解锁天然表达力，提升自信、克服社恐、增强职场沟通能力。每节课笑声不断，解压效果绝佳。', schedule:[{date:'04/05 周六',time:'15:00-17:30'},{date:'04/12 周六',time:'15:00-17:30'}] },
+  { id:9, emoji:'🖌️', title:'水彩插画入门 · 下班后的治愈时光', org:'武汉小绿画室', cat:'art', price:320, loc:'武昌区昙华林', time:'周五 19:00-21:00', capacity:12, enrolled:6, sessions:6, rating:4.7, reviews:15, hot:false, status:'open', desc:'6节系统课从零学习水彩技法，从色彩基础到完整插画创作，每节课有主题作品输出。配套优质水彩材料包，下课即带走自己的作品。', schedule:[{date:'04/04 周五',time:'19:00-21:00'},{date:'04/11 周五',time:'19:00-21:00'}] },
+  { id:10, emoji:'🏊', title:'成人游泳速成 · 一月学会自救', org:'武汉体育中心游泳馆', cat:'sport', price:680, loc:'武昌区体育路', time:'周一/三 18:30-20:00', capacity:8, enrolled:7, sessions:12, rating:4.9, reviews:51, hot:true, status:'open', desc:'专业教练一对一纠姿，12节课系统学习蛙泳全套动作，从克服恐水到独立游50米。适合完全不会游泳的成年人，小班制教学安全有效。', schedule:[{date:'04/01 周一',time:'18:30-20:00'},{date:'04/03 周三',time:'18:30-20:00'}] },
+  { id:11, emoji:'🍜', title:'武汉特色家常菜 · 8道硬核拿手菜', org:'楚厨料理学堂', cat:'social', price:0, loc:'汉口中山大道', time:'周日 14:00-17:00', capacity:10, enrolled:8, sessions:2, rating:4.8, reviews:34, hot:false, status:'open', desc:'免费公开课，主厨现场演示武汉红烧肉、莲藕排骨汤、热干面等8道经典菜肴，每人可上手实操，课后带走菜谱手册。', schedule:[{date:'04/06 周日',time:'14:00-17:00'},{date:'04/13 周日',time:'14:00-17:00'}] },
+  { id:12, emoji:'📸', title:'手机摄影 · 把城市拍成大片', org:'光影武汉摄影俱乐部', cat:'art', price:159, loc:'武昌黄鹤楼附近', time:'周六 17:00-20:00', capacity:15, enrolled:4, sessions:3, rating:4.5, reviews:8, hot:false, status:'soon', desc:'3次实地拍摄课，在黄鹤楼、江汉关、昙华林等武汉地标取景，学习手机构图、光线运用、后期修图，轻松拍出媲美专业相机的照片。', schedule:[{date:'04/05 周六',time:'17:00-20:00'},{date:'04/12 周六',time:'17:00-20:00'}] },
+];
+
+let enrolledIds = new Set([5]);  // 已报名的课程ID（初始化已报满的那个）
+let currentModal = null;
+let currentFilter = 'all';
+
+// ===== 渲染课程卡片 =====
+function renderCourses(list) {
+  const grid = document.getElementById('courses-grid');
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div><p>没有找到相关课程，换个关键词试试？</p></div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => {
+    const pct = Math.round(c.enrolled/c.capacity*100);
+    const isEnrolled = enrolledIds.has(c.id);
+    const statusMap = {open:'<span class="status-badge status-open">● 报名中</span>',full:'<span class="status-badge status-full">● 已满员</span>',draft:'<span class="status-badge status-draft">● 草稿</span>',soon:'<span class="status-badge status-soon">● 即将开课</span>'};
+    const catLabel = {skill:'💻 技能提升',sport:'🏃 运动健身',art:'🎨 艺术创作',social:'🍷 社交兴趣',finance:'📈 财商理财',lang:'🌍 外语口语'};
+    return `<div class="course-card" onclick="openModal(${c.id})">
+      <div class="course-img" style="background:${gradientFor(c.cat)}">
+        <span class="course-img-emoji">${c.emoji}</span>
+        ${c.hot?'<span class="course-img-hot">🔥 热门</span>':''}
+        <span class="course-img-badge">${statusMap[c.status]||''}</span>
+      </div>
+      <div class="course-body">
+        <div class="course-tags">
+          <span class="tag tag-${c.cat}">${catLabel[c.cat]||c.cat}</span>
+        </div>
+        <div class="course-title">${c.title}</div>
+        <div class="course-org">🏫 ${c.org}</div>
+        <div class="course-meta">
+          <span class="course-meta-item">📍 ${c.loc}</span>
+          <span class="course-meta-item">⏰ ${c.sessions}节课</span>
+        </div>
+        <div class="course-meta">
+          <span class="course-meta-item">⭐ ${c.rating} (${c.reviews}条评价)</span>
+          <span class="course-meta-item">👥 ${c.enrolled}/${c.capacity}人</span>
+        </div>
+        <div class="course-footer">
+          <div class="course-price ${c.price===0?'free':''}">${c.price===0?'<span class="unit">免费</span>':`<span class="unit">¥</span>${c.price}`}</div>
+          ${isEnrolled
+            ? '<button class="btn-enrolled" onclick="event.stopPropagation()">✅ 已报名</button>'
+            : (c.status==='full'
+              ? '<button class="btn-enrolled" onclick="event.stopPropagation()">已满员</button>'
+              : `<button class="btn-enroll" onclick="event.stopPropagation();quickEnroll(${c.id})">立即报名</button>`)
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function gradientFor(cat) {
+  const g = {skill:'linear-gradient(135deg,#EEF2FF,#C7D2FE)',sport:'linear-gradient(135deg,#ECFDF5,#A7F3D0)',art:'linear-gradient(135deg,#FFF7ED,#FED7AA)',social:'linear-gradient(135deg,#FDF2F8,#F5D0FE)',finance:'linear-gradient(135deg,#FFFBEB,#FDE68A)',lang:'linear-gradient(135deg,#EFF6FF,#BFDBFE)'};
+  return g[cat]||'linear-gradient(135deg,#F3F4F6,#E5E7EB)';
+}
+
+// ===== 筛选 =====
+function selectCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = cat;
+  applyFilter();
+}
+
+function filterCourses() { applyFilter(); }
+
+function applyFilter() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  let list = COURSES;
+  if (currentFilter !== 'all') list = list.filter(c=>c.cat===currentFilter);
+  if (q) list = list.filter(c=>c.title.toLowerCase().includes(q)||c.org.toLowerCase().includes(q)||c.loc.toLowerCase().includes(q));
+  renderCourses(list);
+}
+
+// ===== 弹窗 =====
+function openModal(id) {
+  const c = COURSES.find(x=>x.id===id);
+  if (!c) return;
+  currentModal = c;
+  document.getElementById('modal-emoji').textContent = c.emoji;
+  document.getElementById('modal-title').textContent = c.title;
+  document.getElementById('modal-org').textContent = `🏫 ${c.org}`;
+  const catLabel = {skill:'💻 技能提升',sport:'🏃 运动健身',art:'🎨 艺术创作',social:'🍷 社交兴趣',finance:'📈 财商理财',lang:'🌍 外语口语'};
+  document.getElementById('modal-tags').innerHTML = `<span class="tag tag-${c.cat}">${catLabel[c.cat]||c.cat}</span>`;
+  document.getElementById('modal-info-grid').innerHTML = `
+    <div class="modal-info-item"><div class="modal-info-label">📍 上课地点</div><div class="modal-info-value">${c.loc}</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">⏰ 上课时间</div><div class="modal-info-value">${c.time}</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">📚 课程节数</div><div class="modal-info-value">${c.sessions}节</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">👥 报名情况</div><div class="modal-info-value">${c.enrolled}/${c.capacity}人</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">⭐ 评分</div><div class="modal-info-value">${c.rating} 分（${c.reviews}条）</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">🔖 状态</div><div class="modal-info-value">${{open:'报名中',full:'已满员',soon:'即将开课',draft:'草稿'}[c.status]||c.status}</div></div>
+  `;
+  document.getElementById('modal-desc').textContent = c.desc;
+  document.getElementById('modal-schedule').innerHTML = c.schedule.map(s=>`<div class="schedule-item"><div class="schedule-date">${s.date}</div><div class="schedule-info">${s.time}</div></div>`).join('');
+  const priceEl = document.getElementById('modal-price');
+  priceEl.innerHTML = c.price===0?'<span style="color:var(--success);font-size:24px;font-weight:800;">免费</span>':`<span>¥${c.price}</span>${c.oldPrice?`<span class="old">¥${c.oldPrice}</span>`:''}`;
+  const enrollBtn = document.getElementById('modal-enroll-btn');
+  const isEnrolled = enrolledIds.has(c.id);
+  if (isEnrolled) { enrollBtn.textContent='✅ 已报名'; enrollBtn.style.background='#6B7280'; }
+  else if (c.status==='full') { enrollBtn.textContent='已满员'; enrollBtn.style.background='#9CA3AF'; }
+  else { enrollBtn.textContent='立即报名 →'; enrollBtn.style.background=''; }
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function enrollFromModal() {
+  if (!currentModal) return;
+  if (enrolledIds.has(currentModal.id)) { showToast('你已经报名了这门课！'); return; }
+  if (currentModal.status==='full') { showToast('😢 该课程已满员，可收藏等待名额'); return; }
+  enrolledIds.add(currentModal.id);
+  currentModal.enrolled = Math.min(currentModal.enrolled+1, currentModal.capacity);
+  showToast(`🎉 报名成功！「${currentModal.title.slice(0,15)}…」期待与你见面`);
+  document.getElementById('modal-enroll-btn').textContent='✅ 已报名';
+  document.getElementById('modal-enroll-btn').style.background='#6B7280';
+  applyFilter();
+  renderMyEnrolled();
+}
+
+function quickEnroll(id) {
+  const c = COURSES.find(x=>x.id===id);
+  if (!c) return;
+  if (enrolledIds.has(id)) { showToast('你已经报名了这门课！'); return; }
+  enrolledIds.add(id);
+  c.enrolled = Math.min(c.enrolled+1, c.capacity);
+  showToast(`🎉 报名成功！「${c.title.slice(0,15)}…」期待与你见面`);
+  applyFilter();
+  renderMyEnrolled();
+}
+
+function closeModal(e) { if (e.target===document.getElementById('modal-overlay')) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== 我的课程 =====
+function renderMyEnrolled() {
+  const list = COURSES.filter(c=>enrolledIds.has(c.id));
+  const el = document.getElementById('my-enrolled');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>还没有报名任何课程，去探索一下吧！</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(c=>`
+    <div class="enrolled-card">
+      <div class="enrolled-emoji">${c.emoji}</div>
+      <div class="enrolled-info">
+        <div class="enrolled-title">${c.title}</div>
+        <div class="enrolled-meta">📍 ${c.loc} &nbsp;·&nbsp; ⏰ ${c.time} &nbsp;·&nbsp; ¥${c.price===0?'免费':c.price}</div>
+      </div>
+      <div class="enrolled-actions">
+        <button class="btn-view-course" onclick="openModal(${c.id});switchPage('home')">查看详情</button>
+      </div>
+    </div>
+  `).join('');
+
+  // 收藏夹（示例）
+  document.getElementById('my-wishlist').innerHTML = `
+    <div class="enrolled-card">
+      <div class="enrolled-emoji">🎭</div>
+      <div class="enrolled-info">
+        <div class="enrolled-title">即兴表演 · 重拾失去的表达力</div>
+        <div class="enrolled-meta">📍 江汉区武汉天地 &nbsp;·&nbsp; ⏰ 周六 15:00-17:30 &nbsp;·&nbsp; ¥238</div>
+      </div>
+      <div class="enrolled-actions">
+        <button class="btn-view-course" onclick="openModal(8)">查看详情</button>
+      </div>
+    </div>
+  `;
+
+  // 历史
+  document.getElementById('my-history').innerHTML = `
+    <div class="enrolled-card">
+      <div class="enrolled-emoji">🎸</div>
+      <div class="enrolled-info">
+        <div class="enrolled-title">吉他零基础速成 · 一个月学会10首歌</div>
+        <div class="enrolled-meta">📍 洪山区光谷广场 &nbsp;·&nbsp; 已完成 · 2026年3月</div>
+      </div>
+      <div class="enrolled-actions">
+        <button class="btn-view-course" onclick="showToast('⭐ 感谢评价！')">写评价</button>
+      </div>
+    </div>
+  `;
+}
+
+function switchMyTab(btn, tab) {
+  document.querySelectorAll('.my-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['enrolled','wishlist','history'].forEach(t=>{
+    document.getElementById('my-'+t).style.display = t===tab?'flex':'none';
+    document.getElementById('my-'+t).style.flexDirection = 'column';
+  });
+}
+
+// ===== 组织端：管理课程 =====
+// 每门课的模拟学员数据
+const MOCK_STUDENTS = {
+  0: [
+    {name:'李梦琪', phone:'138****5821', wechat:'limengqi_wuhan', paid:true, time:'2026-03-20 14:32'},
+    {name:'王一博', phone:'156****0934', wechat:'wyb_1994', paid:true, time:'2026-03-21 09:15'},
+    {name:'陈思雨', phone:'189****2277', wechat:'chensiyuuu', paid:true, time:'2026-03-22 18:44'},
+    {name:'刘洋', phone:'135****6619', wechat:'liuyang_swim', paid:true, time:'2026-03-23 11:08'},
+    {name:'赵小雪', phone:'177****3381', wechat:'zhaoxiaoxue23', paid:true, time:'2026-03-24 20:03'},
+    {name:'孙浩然', phone:'150****8865', wechat:'sunhaoran_hb', paid:false, time:'2026-03-25 16:30'},
+    {name:'吴明远', phone:'186****4412', wechat:'wu_mingyuan', paid:true, time:'2026-03-26 10:55'},
+  ],
+  1: [
+    {name:'张伟',   phone:'139****7743', wechat:'zhangwei_guitar', paid:true, time:'2026-02-15 20:10'},
+    {name:'林小燕', phone:'155****2298', wechat:'linxiaoyan_art',  paid:true, time:'2026-02-16 08:48'},
+    {name:'黄晓峰', phone:'181****0034', wechat:'hxf_music',       paid:true, time:'2026-02-17 22:01'},
+    {name:'周婷婷', phone:'137****5580', wechat:'zhoutt_wh',       paid:true, time:'2026-02-18 14:23'},
+    {name:'蔡国强', phone:'152****6637', wechat:'caiguoqiang_wh',  paid:true, time:'2026-02-19 19:07'},
+    {name:'何雨欣', phone:'188****9910', wechat:'heyuxin_2025',    paid:true, time:'2026-02-20 11:44'},
+    {name:'徐佳怡', phone:'176****3325', wechat:'xujiayi_guitar',  paid:true, time:'2026-02-21 16:39'},
+    {name:'郑宇飞', phone:'159****0078', wechat:'zhengyufei1997',  paid:true, time:'2026-02-22 09:12'},
+    {name:'马思远', phone:'130****4461', wechat:'masiyuan_wh',     paid:true, time:'2026-02-23 21:56'},
+    {name:'冯诗晴', phone:'147****7732', wechat:'fengsiqing_art',  paid:true, time:'2026-02-24 13:30'},
+    {name:'唐浩楠', phone:'186****5519', wechat:'tanghaonan99',    paid:true, time:'2026-02-25 18:17'},
+    {name:'宋雨婷', phone:'158****2284', wechat:'songyuting_wh',   paid:true, time:'2026-02-26 10:05'},
+  ],
+  2: [
+    {name:'曹明亮', phone:'138****1122', wechat:'caomingliang_ph', paid:true, time:'2026-03-10 19:30'},
+    {name:'丁晓慧', phone:'153****8897', wechat:'dingxiaohui2026', paid:true, time:'2026-03-11 21:14'},
+    {name:'姚璐璐', phone:'171****5564', wechat:'yaolulu_cam',     paid:true, time:'2026-03-12 14:05'},
+    {name:'谭思远', phone:'185****3378', wechat:'tansiyuan_photo', paid:false, time:'2026-03-13 10:48'},
+  ],
+};
+
+const ORG_COURSES = [
+  { emoji:'🏊', title:'成人游泳速成 · 一月学会自救', status:'open', enrolled:7, capacity:8, income:4760 },
+  { emoji:'🎸', title:'吉他零基础速成', status:'full', enrolled:12, capacity:12, income:4560 },
+  { emoji:'📸', title:'手机摄影 · 把城市拍成大片', status:'review', enrolled:4, capacity:15, income:636 },
+];
+
+let currentStudentCourseIdx = 0;
+
+function renderManage() {
+  const el = document.getElementById('manage-list');
+  const statusLabel = {
+    open:'<span class="status-badge status-open">● 报名中</span>',
+    full:'<span class="status-badge status-full">● 已满员</span>',
+    draft:'<span class="status-badge status-draft">● 草稿</span>',
+    soon:'<span class="status-badge status-soon">● 即将开课</span>',
+    review:'<span class="status-badge review-badge">🔍 审核中</span>',
+    rejected:'<span class="status-badge status-rejected">✗ 已驳回</span>',
+  };
+  el.innerHTML = ORG_COURSES.map((c,i)=>`
+    <div class="manage-card">
+      <div class="manage-card-emoji">${c.emoji}</div>
+      <div class="manage-card-info">
+        <div class="manage-card-title">${c.title} ${statusLabel[c.status]||''}</div>
+        <div class="manage-card-meta">👥 ${c.enrolled}/${c.capacity} 人已报名</div>
+        ${c.status==='review'?'<div style="font-size:12px;color:#D97706;margin-top:4px;">⏳ 平台正在审核，预计1-2个工作日内完成</div>':''}
+        ${c.status==='rejected'?'<div style="font-size:12px;color:#DC2626;margin-top:4px;">❌ 驳回原因：课程内容描述不符合平台规范，请修改后重新提交</div>':''}
+      </div>
+      <div class="manage-card-stats">
+        <div class="manage-stat"><div class="manage-stat-num">${c.enrolled}</div><div class="manage-stat-label">已报名</div></div>
+        <div class="manage-stat"><div class="manage-stat-num">${c.capacity-c.enrolled}</div><div class="manage-stat-label">剩余名额</div></div>
+        <div class="manage-stat"><div class="manage-stat-num">¥${c.income.toLocaleString()}</div><div class="manage-stat-label">已收金额</div></div>
+      </div>
+      <div class="manage-card-actions">
+        <button class="btn-edit" onclick="showToast('✏️ 进入编辑模式')">编辑</button>
+        <button class="btn-manage-enroll" onclick="openStudentModal(${i})"
+          ${c.status==='review'||c.status==='draft'?'style="opacity:.5;cursor:not-allowed;" disabled':''}>
+          👥 学员列表
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== 发布课程 =====
+let selectedCats = new Set();
+let schedules = 1;
+
+function toggleCat(btn) {
+  const v = btn.dataset.v;
+  if (btn.classList.contains('selected')) { btn.classList.remove('selected'); selectedCats.delete(v); }
+  else { btn.classList.add('selected'); selectedCats.add(v); }
+}
+
+function addSchedule() {
+  schedules++;
+  const row = document.createElement('div');
+  row.className = 'schedule-row';
+  row.innerHTML = `<input class="form-input" type="date"><input class="form-input" type="time"><input class="form-input" type="time"><button class="btn-del-schedule" onclick="delSchedule(this)">✕</button>`;
+  document.getElementById('schedule-builder').appendChild(row);
+}
+
+function delSchedule(btn) {
+  const rows = document.querySelectorAll('.schedule-row');
+  if (rows.length <= 1) { showToast('至少需要一个时间安排'); return; }
+  btn.closest('.schedule-row').remove();
+}
+
+function publishCourse() {
+  const title = document.getElementById('f-title').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const loc = document.getElementById('f-loc').value.trim();
+  const org = document.getElementById('f-org').value.trim();
+  if (!title||!desc||!loc||!org||selectedCats.size===0) {
+    showToast('⚠️ 请填写所有必填项目并选择课程类型');
+    return;
+  }
+  const price = parseFloat(document.getElementById('f-price').value)||0;
+  const cat = [...selectedCats][0];
+  const newCourse = {
+    id: COURSES.length+1,
+    emoji: {skill:'💻',sport:'🏃',art:'🎨',social:'🍷',finance:'📈',lang:'🌍'}[cat]||'🌟',
+    title, org, cat, price, loc,
+    time: '待定', capacity: parseInt(document.getElementById('f-max').value)||20,
+    enrolled:0, sessions:1, rating:0, reviews:0, hot:false, status:'soon',
+    desc, schedule:[]
+  };
+  COURSES.unshift(newCourse);
+  // 新课程加入审核队列
+  ORG_COURSES.unshift({ emoji:newCourse.emoji, title, status:'review', enrolled:0, capacity:newCourse.capacity, income:0 });
+  showToast('📋 已提交审核！平台将在1-2个工作日内完成审核');
+  renderManage();
+  applyFilter();
+  setTimeout(()=>{ switchPage('org'); scrollToTop(); }, 1200);
+}
+
+// ===== 页面切换 =====
+const SUB_PAGES = ['about','partner','help','terms','privacy'];
+const tabMap = {home:0, social:1, my:2, org:3, profile:4};
+
+function switchPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const tabs = document.querySelectorAll('.nav-tab');
+  if (tabMap[name] !== undefined && tabs[tabMap[name]]) tabs[tabMap[name]].classList.add('active');
+  scrollToTop();
+}
+
+// ===== 学员列表弹窗 =====
+let allStudents = [];
+
+function openStudentModal(courseIdx) {
+  currentStudentCourseIdx = courseIdx;
+  const course = ORG_COURSES[courseIdx];
+  const students = MOCK_STUDENTS[courseIdx] || [];
+  allStudents = students;
+
+  document.getElementById('student-modal-course-title').textContent = course.emoji + ' ' + course.title;
+  document.getElementById('student-modal-meta').textContent =
+    `已报名 ${students.length} 位 · 容量 ${course.capacity} 人 · 收入 ¥${course.income.toLocaleString()}`;
+  document.getElementById('student-total-text').textContent = `共 ${students.length} 位学员`;
+  document.getElementById('student-search-input').value = '';
+  renderStudentList(students);
+  document.getElementById('student-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderStudentList(students) {
+  const colors = ['#FF6B35','#0F3460','#10B981','#9333EA','#D97706','#EF4444','#3B82F6'];
+  const el = document.getElementById('student-list-body');
+  if (!students.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:30px 0;"><div class="icon">👥</div><p>暂无学员</p></div>';
+    return;
+  }
+  el.innerHTML = students.map((s,i)=>`
+    <div class="student-row">
+      <div class="student-avatar-sm" style="background:${colors[i%colors.length]};">${s.name.charAt(0)}</div>
+      <div class="student-info">
+        <div class="student-name">${s.name}</div>
+        <div class="student-contact">📱 ${s.phone} &nbsp;·&nbsp; 微信：${s.wechat}</div>
+        <div class="student-contact" style="margin-top:2px;">报名时间：${s.time}</div>
+      </div>
+      <span class="student-badge ${s.paid?'student-badge-paid':'student-badge-free'}">${s.paid?'已付款':'免费'}</span>
+    </div>
+  `).join('');
+}
+
+function filterStudents() {
+  const q = document.getElementById('student-search-input').value.trim().toLowerCase();
+  const filtered = q ? allStudents.filter(s=>
+    s.name.toLowerCase().includes(q) || s.phone.includes(q) || s.wechat.toLowerCase().includes(q)
+  ) : allStudents;
+  document.getElementById('student-total-text').textContent = `共 ${filtered.length} 位（筛选结果）`;
+  renderStudentList(filtered);
+}
+
+function exportStudents() {
+  const course = ORG_COURSES[currentStudentCourseIdx];
+  const lines = ['姓名,手机号,微信号,付款状态,报名时间', ...allStudents.map(s=>
+    `${s.name},${s.phone},${s.wechat},${s.paid?'已付款':'免费'},${s.time}`)];
+  const blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${course.title}_学员名单.csv`;
+  a.click();
+  showToast('📥 名单已导出为 CSV 文件');
+}
+
+function closeStudentModal(e) {
+  if (e.target===document.getElementById('student-modal-overlay')) closeStudentModalDirect();
+}
+function closeStudentModalDirect() {
+  document.getElementById('student-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== 社区帖子数据 =====
+const EMOJI_AVATARS = ['🌙','⭐','🎵','🎨','💪','🌈','🦋','🌺','🍀','🎭'];
+const POSTS = [
+  { id:1, type:'photo', emoji:'💻', title:'Python课第三周，终于写出了第一个自动化脚本！', content:'之前一直觉得编程很难，但老师讲得真的很通俗，今天成功把每天重复的Excel工作自动化了，省了至少1小时！强烈推荐给职场人。', author:'刘晓晨', avatar:'刘', time:'2小时前', likes:42, comments:8, tags:['skill'], courseId:1, courseTitle:'Python自动化办公', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#EEF2FF,#C7D2FE)', liked:false },
+  { id:2, type:'photo', emoji:'🥊', title:'拳击课打完，整个人轻松了！', content:'被工作压力折磨了一周，今天打了一小时拳击，真的发泄掉了好多。而且汗流浃背真的爽，睡眠质量都好了。', author:'王子轩', avatar:'王', time:'4小时前', likes:67, comments:14, tags:['sport'], courseId:2, courseTitle:'拳击塑形·8周燃脂计划', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#ECFDF5,#A7F3D0)', liked:false },
+  { id:3, type:'photo', emoji:'🎸', title:'第一次弹出完整的《成都》，泪目了', content:'学了四节吉他课，今天终于能从头到尾弹完《成都》了，虽然还有点磕磕绊绊，但眼眶湿了，感谢老师的耐心🙏', author:'陈思雨', avatar:'陈', time:'1天前', likes:129, comments:23, tags:['art'], courseId:3, courseTitle:'吉他零基础速成', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#FFF7ED,#FED7AA)', liked:false },
+  { id:4, type:'text', emoji:'🍷', title:'红酒品鉴活动去了！认识了好多有意思的人', content:'本来只是想学点红酒知识，结果遇到了一位做设计的姐姐和一位在外资行工作的大哥，晚上喝完酒还一起去了附近的酒吧，武汉的夜晚真好~', author:'张雨彤', avatar:'张', time:'2天前', likes:88, comments:19, tags:['social'], courseId:4, courseTitle:'红酒品鉴入门', mediaType:'text', liked:false },
+  { id:5, type:'photo', emoji:'📸', title:'用手机拍出的黄鹤楼，这就是武汉！', content:'手机摄影课在黄鹤楼取景，学了构图、光线和后期，这组照片是我今年拍得最满意的作品了。武汉真的太美了！', author:'李明阳', avatar:'李', time:'3天前', likes:201, comments:34, tags:['art'], courseId:12, courseTitle:'手机摄影·把城市拍成大片', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#FDF2F8,#F5D0FE)', liked:false },
+  { id:6, type:'photo', emoji:'🧘', title:'瑜伽21天打卡！颈椎不疼了！', content:'连续21天坚持每周三次瑜伽，最大的变化是颈椎和肩膀不再那么僵了，睡眠也好多了。程老师的睡前修复序列真的是宝！', author:'周静雯', avatar:'周', time:'3天前', likes:156, comments:41, tags:['sport'], courseId:5, courseTitle:'瑜伽·睡前解压修复课', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#ECFDF5,#D1FAE5)', liked:false },
+  { id:7, type:'text', emoji:'📈', title:'理财课改变了我的消费观', content:'以前月底总是不知道钱花哪里了，学完理财课之后开始记账、做预算。这个月居然剩下了1500块！感觉自己终于有了点掌控感。', author:'何雨欣', avatar:'何', time:'4天前', likes:93, comments:22, tags:['finance'], courseId:6, courseTitle:'个人理财规划', mediaType:'text', liked:false },
+  { id:8, type:'photo', emoji:'🎭', title:'即兴表演课，我在台上大喊了出来！', content:'一个内向的我，在即兴表演课上居然喊了出来，还和陌生人搭档演了一场小戏。那种放松感和快乐真的很久没有体验到了！', author:'马思远', avatar:'马', time:'5天前', likes:174, comments:57, tags:['social'], courseId:8, courseTitle:'即兴表演·重拾失去的表达力', mediaType:'emoji-bg', bg:'linear-gradient(135deg,#FDF2F8,#F5D0FE)', liked:false },
+];
+
+let currentPostFilter = 'all';
+let currentPostDetail = null;
+
+function renderSocialGrid(filter) {
+  const list = filter==='all' ? POSTS : POSTS.filter(p=>p.tags.includes(filter));
+  const el = document.getElementById('social-grid');
+  el.innerHTML = list.map(p=>`
+    <div class="post-card" onclick="openPostDetail(${p.id})">
+      <div class="post-img" style="${p.mediaType==='emoji-bg'?`background:${p.bg};min-height:160px;`:'min-height:120px;'}">
+        ${p.mediaType==='emoji-bg'?`<span class="post-img-emoji" style="font-size:56px;">${p.emoji}</span>`:`<span style="font-size:36px;padding:20px 0;">${p.emoji}</span>`}
+        <span class="post-type-badge">${{photo:'🖼️图片',video:'🎬视频',text:'📝心得'}[p.type]||'📝'}</span>
+      </div>
+      <div class="post-body">
+        <div class="post-author">
+          <div class="post-author-avatar" style="background:${authorColor(p.author)};">${p.avatar}</div>
+          <span class="post-author-name">${p.author}</span>
+          <span class="post-author-time">${p.time}</span>
+        </div>
+        <div class="post-title">${p.title}</div>
+        <div class="post-excerpt">${p.content}</div>
+        <div class="post-tags">${p.tags.map(t=>`<span class="post-tag">${{skill:'💻技能',sport:'🏃运动',art:'🎨艺术',social:'🍷社交',finance:'📈理财'}[t]||t}</span>`).join('')}</div>
+        <div class="post-footer">
+          <button class="post-action ${p.liked?'liked':''}" onclick="event.stopPropagation();toggleLike(${p.id},this)">
+            <span class="post-action-icon">${p.liked?'❤️':'🤍'}</span> ${p.likes}
+          </button>
+          <button class="post-action">
+            <span class="post-action-icon">💬</span> ${p.comments}
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function authorColor(name) {
+  const colors = ['#FF6B35','#0F3460','#10B981','#9333EA','#D97706','#EF4444','#3B82F6','#059669'];
+  let h = 0;
+  for (let c of name) h = (h * 31 + c.charCodeAt(0)) % colors.length;
+  return colors[h];
+}
+
+function filterPosts(btn, cat) {
+  document.querySelectorAll('.social-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentPostFilter = cat;
+  renderSocialGrid(cat);
+}
+
+function toggleLike(postId, btn) {
+  const post = POSTS.find(p=>p.id===postId);
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  renderSocialGrid(currentPostFilter);
+}
+
+// ===== 帖子详情 =====
+const POST_COMMENTS = {
+  1:[{avatar:'王',name:'王子轩',text:'太厉害了！我也在学，学了两节感觉还挺有意思的'},{avatar:'李',name:'李明阳',text:'已报名这门课，期待！'}],
+  2:[{avatar:'陈',name:'陈思雨',text:'拳击课也在我的心愿单上！'},
+     {avatar:'张',name:'张雨彤',text:'一起去！我上周也去了，超爽的'},
+     {avatar:'何',name:'何雨欣',text:'教练凶不凶？我有点怕'}],
+  3:[{avatar:'马',name:'马思远',text:'《成都》是很多人的吉他启蒙曲🎵'},
+     {avatar:'周',name:'周静雯',text:'感动到了，我也想去学！'}],
+  4:[{avatar:'刘',name:'刘晓晨',text:'哈哈哈下次也叫上我！'},
+     {avatar:'李',name:'李明阳',text:'武汉的夜晚确实很好'}],
+  5:[{avatar:'陈',name:'陈思雨',text:'照片好美！是用什么手机拍的？'},
+     {avatar:'王',name:'王子轩',text:'黄鹤楼天气好的时候真的绝了'}],
+  6:[{avatar:'张',name:'张雨彤',text:'21天太厉害了！我才坚持了7天哈哈'},
+     {avatar:'何',name:'何雨欣',text:'睡眠变好了吗？我睡眠一直很差'}],
+  7:[{avatar:'刘',name:'刘晓晨',text:'感同身受，我也是月光族，准备去报名'},
+     {avatar:'马',name:'马思远',text:'记账很重要！从小事做起'}],
+  8:[{avatar:'陈',name:'陈思雨',text:'即兴表演的快乐只有体验过的人才懂！'},
+     {avatar:'周',name:'周静雯',text:'下次一起去！'}],
+};
+
+function openPostDetail(postId) {
+  const post = POSTS.find(p=>p.id===postId);
+  if (!post) return;
+  currentPostDetail = post;
+
+  // 图片/媒体区
+  const imgArea = document.getElementById('post-detail-img-area');
+  imgArea.style.background = post.mediaType==='emoji-bg' ? post.bg : '#F3F4F6';
+  imgArea.innerHTML = `<span style="font-size:80px;">${post.emoji}</span>`;
+
+  document.getElementById('post-detail-avatar').textContent = post.avatar;
+  document.getElementById('post-detail-avatar').style.background = authorColor(post.author);
+  document.getElementById('post-detail-author').textContent = post.author;
+  document.getElementById('post-detail-time').textContent = post.time;
+  document.getElementById('post-detail-title').textContent = post.title;
+  document.getElementById('post-detail-content').textContent = post.content;
+
+  // 关联课程
+  const courseWrap = document.getElementById('post-detail-course-wrap');
+  if (post.courseId) {
+    courseWrap.innerHTML = `
+      <div class="post-detail-course-ref" onclick="openCourseFromPost(${post.courseId})">
+        <div class="post-detail-course-ref-icon">${post.emoji}</div>
+        <div class="post-detail-course-ref-info">
+          <div class="post-detail-course-ref-title">📚 ${post.courseTitle}</div>
+          <div class="post-detail-course-ref-sub">点击查看课程详情 →</div>
+        </div>
+      </div>`;
+  } else {
+    courseWrap.innerHTML = '';
+  }
+
+  // 点赞
+  const likeBtn = document.getElementById('post-detail-like-btn');
+  document.getElementById('post-detail-like-icon').textContent = post.liked ? '❤️' : '🤍';
+  document.getElementById('post-detail-like-count').textContent = post.likes;
+  likeBtn.className = 'post-detail-action' + (post.liked ? ' liked' : '');
+
+  // 评论
+  const comments = POST_COMMENTS[post.id] || [];
+  document.getElementById('post-detail-comment-count').textContent = comments.length;
+  document.getElementById('comments-title').textContent = `评论 (${comments.length})`;
+  renderComments(comments);
+  document.getElementById('comment-input').value = '';
+
+  document.getElementById('post-detail-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderComments(comments) {
+  const el = document.getElementById('comments-list');
+  if (!comments.length) {
+    el.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:16px 0;">还没有评论，来抢沙发吧！</div>';
+    return;
+  }
+  el.innerHTML = comments.map(c=>`
+    <div class="comment-item">
+      <div class="comment-avatar" style="background:${authorColor(c.name)};">${c.avatar}</div>
+      <div class="comment-body">
+        <div class="comment-name">${c.name}</div>
+        <div class="comment-text">${c.text}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePostDetailLike() {
+  if (!currentPostDetail) return;
+  currentPostDetail.liked = !currentPostDetail.liked;
+  currentPostDetail.likes += currentPostDetail.liked ? 1 : -1;
+  document.getElementById('post-detail-like-icon').textContent = currentPostDetail.liked ? '❤️' : '🤍';
+  document.getElementById('post-detail-like-count').textContent = currentPostDetail.likes;
+  const likeBtn = document.getElementById('post-detail-like-btn');
+  likeBtn.className = 'post-detail-action' + (currentPostDetail.liked ? ' liked' : '');
+  renderSocialGrid(currentPostFilter);
+}
+
+function sendComment() {
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const name = currentUser || '匿名用户';
+  if (!POST_COMMENTS[currentPostDetail.id]) POST_COMMENTS[currentPostDetail.id] = [];
+  POST_COMMENTS[currentPostDetail.id].push({avatar:name.charAt(0), name, text});
+  currentPostDetail.comments = POST_COMMENTS[currentPostDetail.id].length;
+  document.getElementById('post-detail-comment-count').textContent = currentPostDetail.comments;
+  document.getElementById('comments-title').textContent = `评论 (${currentPostDetail.comments})`;
+  renderComments(POST_COMMENTS[currentPostDetail.id]);
+  input.value = '';
+  showToast('💬 评论成功！');
+}
+
+function focusComment() {
+  document.getElementById('comment-input').focus();
+}
+
+function openCourseFromPost(courseId) {
+  closePostDetailDirect();
+  setTimeout(()=>{ openModal(courseId); switchPage('home'); }, 200);
+}
+
+function closePostDetail(e) {
+  if (e.target===document.getElementById('post-detail-overlay')) closePostDetailDirect();
+}
+function closePostDetailDirect() {
+  document.getElementById('post-detail-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== 发布动态 =====
+let currentPostType = 'photo';
+let isFromProfile = false;
+
+function openNewPostModal(fromProfile) {
+  isFromProfile = !!fromProfile;
+  currentPostType = 'photo';
+  selectPostType('photo');
+  document.getElementById('new-post-title').value = '';
+  document.getElementById('new-post-content').value = '';
+  document.getElementById('post-upload-icon').textContent = '🖼️';
+  document.getElementById('post-upload-text').textContent = '点击上传图片';
+  document.getElementById('post-upload-area').style.backgroundImage = '';
+  document.getElementById('post-upload-area').style.backgroundColor = '';
+  // 填充课程选项
+  const sel = document.getElementById('new-post-course');
+  sel.innerHTML = '<option value="">不关联课程</option>' +
+    COURSES.slice(0,12).map(c=>`<option value="${c.id}">${c.emoji} ${c.title.slice(0,24)}</option>`).join('');
+  // 重置标签
+  document.querySelectorAll('#post-tag-picker .cat-pick-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('new-post-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectPostType(type) {
+  currentPostType = type;
+  ['photo','video','live','text'].forEach(t=>{
+    const btn = document.getElementById('post-type-'+t);
+    btn.classList.remove('selected','selected-live');
+  });
+  const btn = document.getElementById('post-type-'+type);
+  if (type==='live') btn.classList.add('selected-live');
+  else btn.classList.add('selected');
+
+  const mediaGroup = document.getElementById('post-media-group');
+  const uploadArea = document.getElementById('post-upload-area');
+  if (type==='text') {
+    mediaGroup.style.display = 'none';
+  } else {
+    mediaGroup.style.display = '';
+    if (type==='photo') {
+      document.getElementById('post-upload-icon').textContent = '🖼️';
+      document.getElementById('post-upload-text').textContent = '点击上传图片';
+      document.getElementById('post-file-input').accept = 'image/*';
+    } else if (type==='video') {
+      document.getElementById('post-upload-icon').textContent = '🎬';
+      document.getElementById('post-upload-text').textContent = '点击上传视频';
+      document.getElementById('post-file-input').accept = 'video/*';
+    } else if (type==='live') {
+      document.getElementById('post-upload-icon').textContent = '🔴';
+      document.getElementById('post-upload-text').textContent = '点击开始实况直播';
+      document.getElementById('post-file-input').accept = 'video/*';
+    }
+  }
+}
+
+function handlePostMediaUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const isVideo = file.type.startsWith('video/');
+  const area = document.getElementById('post-upload-area');
+  const reader = new FileReader();
+  reader.onload = e => {
+    if (isVideo) {
+      area.style.backgroundImage = '';
+      document.getElementById('post-upload-icon').textContent = '🎬';
+      document.getElementById('post-upload-text').textContent = `已选：${file.name}`;
+    } else {
+      area.style.backgroundImage = `url(${e.target.result})`;
+      area.style.backgroundSize = 'cover';
+      area.style.backgroundPosition = 'center';
+      document.getElementById('post-upload-icon').textContent = '✅';
+      document.getElementById('post-upload-text').textContent = `已上传：${file.name}`;
+    }
+  };
+  reader.readAsDataURL(file);
+  showToast('✅ 文件已选择，发布后将展示');
+}
+
+function submitNewPost() {
+  const title = document.getElementById('new-post-title').value.trim();
+  const content = document.getElementById('new-post-content').value.trim();
+  if (!title || !content) { showToast('⚠️ 请填写标题和内容'); return; }
+
+  const tags = [...document.querySelectorAll('#post-tag-picker .cat-pick-btn.selected')].map(b=>b.dataset.v);
+  const courseId = parseInt(document.getElementById('new-post-course').value)||null;
+  const courseObj = courseId ? COURSES.find(c=>c.id===courseId) : null;
+  const typeMap = {photo:'photo',video:'video',live:'photo',text:'text'};
+  const authorName = currentUser || '我';
+
+  const newPost = {
+    id: POSTS.length+101,
+    type: typeMap[currentPostType]||'text',
+    emoji: courseObj ? courseObj.emoji : {photo:'🖼️',video:'🎬',live:'🔴',text:'📝'}[currentPostType]||'📝',
+    title, content, author:authorName, avatar:authorName.charAt(0),
+    time:'刚刚', likes:0, comments:0, tags: tags.length?tags:['skill'],
+    courseId:courseId, courseTitle: courseObj?courseObj.title:'',
+    mediaType:'text', liked:false
+  };
+  POSTS.unshift(newPost);
+  POST_COMMENTS[newPost.id] = [];
+  MY_MOMENTS.unshift({...newPost});
+
+  renderSocialGrid(currentPostFilter);
+  renderProfileMoments();
+  closeNewPostModalDirect();
+  showToast('🎉 动态发布成功！');
+  if (isFromProfile) {
+    // 停留个人主页
+  } else {
+    switchPage('social');
+  }
+}
+
+function closeNewPostModal(e) {
+  if (e.target===document.getElementById('new-post-modal-overlay')) closeNewPostModalDirect();
+}
+function closeNewPostModalDirect() {
+  document.getElementById('new-post-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== 个人主页 =====
+let MY_MOMENTS = [];
+
+function renderProfileMoments() {
+  const feedEl = document.getElementById('moments-list');
+  const gridEl = document.getElementById('moments-grid');
+  const count = MY_MOMENTS.length;
+  document.getElementById('profile-moments-count').textContent = count;
+
+  if (!count) {
+    feedEl.innerHTML = '<div class="empty-state"><div class="icon">📸</div><p>还没有发布过动态，记录你的学习时光吧！</p></div>';
+    gridEl.innerHTML = '';
+    return;
+  }
+
+  const colors = ['#FF6B35','#0F3460','#10B981','#9333EA','#D97706'];
+  const typeLabelMap = {photo:'moment-type-photo', video:'moment-type-video', text:'moment-type-photo'};
+
+  feedEl.innerHTML = MY_MOMENTS.map((m,i)=>`
+    <div class="moment-card">
+      <div class="moment-card-top">
+        <span class="moment-type-tag ${typeLabelMap[m.type]||'moment-type-photo'}">${{photo:'🖼️图片',video:'🎬视频',text:'📝心得'}[m.type]||'📝'}</span>
+        <span style="font-size:12px;color:var(--text-muted);">${m.time}</span>
+      </div>
+      <div class="moment-card-text">${m.content}</div>
+      <div class="moment-card-footer">
+        <span style="font-size:13px;color:var(--text-muted);">🤍 ${m.likes} 点赞</span>
+        <span style="font-size:13px;color:var(--text-muted);">💬 ${m.comments} 评论</span>
+      </div>
+    </div>
+  `).join('');
+
+  gridEl.innerHTML = MY_MOMENTS.map((m,i)=>`
+    <div class="moment-thumb" style="background:${colors[i%colors.length]}20;" onclick="showToast('👆 点击查看完整动态')">
+      <span>${m.emoji||'📸'}</span>
+      <span class="moment-type-icon">${{photo:'🖼️',video:'🎬',text:'📝'}[m.type]||'📝'}</span>
+    </div>
+  `).join('');
+}
+
+function switchProfileTab(btn, tabId) {
+  document.querySelectorAll('.profile-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tabs = ['moments-list','moments-grid','profile-enrolled'];
+  tabs.forEach(t=>{ document.getElementById(t).style.display = t===tabId ? '' : 'none'; });
+  if (tabId==='moments-grid') document.getElementById('moments-grid').style.display = 'grid';
+  // 刷新已报课程列表
+  if (tabId==='profile-enrolled') renderProfileEnrolled();
+}
+
+function renderProfileEnrolled() {
+  const list = COURSES.filter(c=>enrolledIds.has(c.id));
+  const el = document.getElementById('profile-enrolled');
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>还没有报名课程</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(c=>`
+    <div class="enrolled-card">
+      <div class="enrolled-emoji">${c.emoji}</div>
+      <div class="enrolled-info">
+        <div class="enrolled-title">${c.title}</div>
+        <div class="enrolled-meta">📍 ${c.loc} &nbsp;·&nbsp; ⏰ ${c.time} &nbsp;·&nbsp; ${c.price===0?'免费':'¥'+c.price}</div>
+      </div>
+      <div class="enrolled-actions">
+        <button class="btn-view-course" onclick="openModal(${c.id});switchPage('home')">查看</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== 编辑个人资料 =====
+function openEditProfile() {
+  document.getElementById('edit-profile-name').value = document.getElementById('profile-name-display').textContent;
+  document.getElementById('edit-profile-bio').value = document.getElementById('profile-bio-display').textContent;
+  document.getElementById('edit-profile-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function saveProfile() {
+  const name = document.getElementById('edit-profile-name').value.trim();
+  const bio = document.getElementById('edit-profile-bio').value.trim();
+  if (!name) { showToast('⚠️ 昵称不能为空'); return; }
+  document.getElementById('profile-name-display').textContent = name;
+  document.getElementById('profile-bio-display').textContent = bio;
+  document.getElementById('profile-avatar-display').textContent = name.charAt(0);
+  closeEditProfileDirect();
+  showToast('✅ 个人资料已更新');
+}
+function closeEditProfile(e) {
+  if (e.target===document.getElementById('edit-profile-overlay')) closeEditProfileDirect();
+}
+function closeEditProfileDirect() {
+  document.getElementById('edit-profile-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function scrollToTop() { window.scrollTo({top:0, behavior:'smooth'}); }
+function scrollToSection() {
+  document.getElementById('courses-section').scrollIntoView({behavior:'smooth'});
+}
+function scrollToPublish() {
+  switchPage('org');
+  setTimeout(()=>{ document.getElementById('publish-form').scrollIntoView({behavior:'smooth'}); }, 100);
+}
+
+// ===== FAQ 展开/收起 =====
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  // 关闭同组其他
+  item.closest('.faq-group').querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ===== 帮助中心搜索 =====
+function filterFaq() {
+  const q = document.getElementById('help-search-input').value.trim().toLowerCase();
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const text = item.textContent.toLowerCase();
+    item.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+  document.querySelectorAll('.faq-group').forEach(g=>{
+    const visible = [...g.querySelectorAll('.faq-item')].some(i=>i.style.display!=='none');
+    g.style.display = visible ? '' : 'none';
+  });
+}
+
+// ===== 合作入驻提交 =====
+function submitPartner() {
+  const name = document.getElementById('p-name').value.trim();
+  const contact = document.getElementById('p-contact').value.trim();
+  const phone = document.getElementById('p-phone').value.trim();
+  if (!name || !contact || !phone) {
+    showToast('⚠️ 请填写机构名称、联系人和手机号');
+    return;
+  }
+  showToast('🎉 申请已提交！我们将在1-3个工作日内与你联系');
+  document.getElementById('p-name').value='';
+  document.getElementById('p-contact').value='';
+  document.getElementById('p-phone').value='';
+  document.getElementById('p-intro').value='';
+}
+
+function scrollToTop() { window.scrollTo({top:0, behavior:'smooth'}); }
+function scrollToSection() {
+  document.getElementById('courses-section').scrollIntoView({behavior:'smooth'});
+}
+function scrollToPublish() {
+  switchPage('org');
+  setTimeout(()=>{ document.getElementById('publish-form').scrollIntoView({behavior:'smooth'}); }, 100);
+}
+
+// ===== Toast =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ===== 登录/注册弹窗 =====
+let isLoggedIn = false;
+let currentUser = null;
+
+function openAuth(tab) {
+  document.getElementById('auth-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchAuthTab(tab || 'login');
+}
+
+function closeAuthModal(e) {
+  if (e.target === document.getElementById('auth-modal-overlay')) closeAuthDirect();
+}
+
+function closeAuthDirect() {
+  document.getElementById('auth-modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  document.getElementById('auth-login-form').style.display = isLogin ? 'flex' : 'none';
+  document.getElementById('auth-register-form').style.display = isLogin ? 'none' : 'flex';
+  document.getElementById('auth-sub').textContent = isLogin ? '登录后探索专属课程' : '加入2400+下班族的学习社区';
+  document.getElementById('auth-footer').innerHTML = isLogin
+    ? '还没有账号？<a onclick="switchAuthTab(\'register\')">免费注册</a>'
+    : '已有账号？<a onclick="switchAuthTab(\'login\')">立即登录</a>';
+}
+
+function doLogin() {
+  const phone = document.getElementById('login-phone').value.trim();
+  const pwd = document.getElementById('login-password').value;
+  if (!phone) { showToast('⚠️ 请输入手机号或邮箱'); return; }
+  if (!pwd) { showToast('⚠️ 请输入密码'); return; }
+  // 模拟登录验证
+  const name = phone.includes('@') ? phone.split('@')[0] : phone.slice(-4).padStart(phone.length, '*').slice(0,3) + '**' + phone.slice(-2);
+  loginSuccess(phone.includes('张') ? '张潇童' : name);
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const code = document.getElementById('reg-code').value.trim();
+  const pwd = document.getElementById('reg-password').value;
+  if (!name) { showToast('⚠️ 请输入昵称'); return; }
+  if (!phone || phone.length < 11) { showToast('⚠️ 请输入正确的手机号'); return; }
+  if (!code || code.length < 4) { showToast('⚠️ 请输入验证码'); return; }
+  if (!pwd || pwd.length < 6) { showToast('⚠️ 密码至少需要6位'); return; }
+  loginSuccess(name);
+}
+
+function loginSuccess(name) {
+  isLoggedIn = true;
+  currentUser = name;
+  closeAuthDirect();
+  // 更新导航栏：替换登录/注册为用户头像
+  const navRight = document.getElementById('nav-right');
+  const initial = name.charAt(0);
+  navRight.innerHTML = `
+    <div class="user-avatar" onclick="showToast('👋 你好，${name}！');" title="${name}">${initial}</div>
+    <button class="btn-org" onclick="switchPage('org')">🏫 我要开课</button>
+    <button style="padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;color:var(--text-muted);background:transparent;cursor:pointer;" onclick="doLogout()">退出</button>
+  `;
+  showToast(`🎉 欢迎回来，${name}！下班后遇见更好的自己`);
+}
+
+function doLogout() {
+  isLoggedIn = false;
+  currentUser = null;
+  const navRight = document.getElementById('nav-right');
+  navRight.innerHTML = `
+    <button class="btn-login" onclick="openAuth('login')">登录</button>
+    <button class="btn-register" onclick="openAuth('register')">免费注册</button>
+    <button class="btn-org" onclick="switchPage('org')">🏫 我要开课</button>
+  `;
+  showToast('👋 已退出登录');
+}
+
+// 获取验证码倒计时
+let codeTimer = null;
+function sendCode() {
+  const phone = document.getElementById('reg-phone').value.trim();
+  if (!phone || phone.length < 11) { showToast('⚠️ 请先输入正确的手机号'); return; }
+  const btn = document.getElementById('btn-send-code');
+  let count = 60;
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  btn.style.cursor = 'not-allowed';
+  btn.textContent = `${count}s 后重发`;
+  showToast(`📱 验证码已发送至 ${phone.slice(0,3)}****${phone.slice(-4)}`);
+  codeTimer = setInterval(()=>{
+    count--;
+    if (count <= 0) {
+      clearInterval(codeTimer);
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      btn.textContent = '获取验证码';
+    } else {
+      btn.textContent = `${count}s 后重发`;
+    }
+  }, 1000);
+}
+
+// ===== 图片上传 =====
+function handleCoverUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { showToast('⚠️ 请上传图片文件（JPG/PNG/WebP等）'); return; }
+  if (file.size > 10 * 1024 * 1024) { showToast('⚠️ 图片文件不能超过 10MB'); return; }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const area = document.getElementById('cover-upload-area');
+    // 显示预览图
+    area.style.backgroundImage = `url(${e.target.result})`;
+    area.style.backgroundSize = 'cover';
+    area.style.backgroundPosition = 'center';
+    area.style.height = '200px';
+    document.getElementById('cover-upload-icon').textContent = '✅';
+    document.getElementById('cover-upload-text').textContent = `已上传：${file.name}`;
+    document.getElementById('cover-upload-text').style.color = 'var(--success)';
+    document.getElementById('cover-upload-text').style.background = 'rgba(255,255,255,0.85)';
+    document.getElementById('cover-upload-text').style.padding = '4px 10px';
+    document.getElementById('cover-upload-text').style.borderRadius = '6px';
+    showToast('🖼️ 封面上传成功！');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== 初始化 =====
+renderCourses(COURSES);
+renderMyEnrolled();
+renderManage();
+renderSocialGrid('all');
+renderProfileMoments();
+
+// 导航栏滚动阴影
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  if (window.scrollY > 10) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+</script>
+</body>
+</html>
